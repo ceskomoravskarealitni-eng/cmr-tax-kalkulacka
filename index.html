@@ -2,754 +2,335 @@
 <html lang="cs">
 <head>
 <meta charset="UTF-8">
-
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-1038434503"></script>
-<script>
- window.dataLayer = window.dataLayer || [];
- function gtag(){dataLayer.push(arguments);}
- gtag('js', new Date());
- gtag('config', 'AW-1038434503');
-</script>
-
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1433692415543795');
-fbq('track', 'PageView');
-</script>
-<!-- End Meta Pixel Code -->
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<meta name="description" content="ČMR – Rychlá kalkulačka čisté částky z prodeje vaší nemovitosti bez nečekaných překvapení.">
-<title>ČMR | Kalkulačka čistého výnosu z prodeje</title>
-
+<meta name="description" content="Zjistěte za 30 vteřin, jestli budete z prodeje nemovitosti platit daň. Tři otázky, bez uvádění cen.">
+<title>ČMR | Budete z prodeje nemovitosti platit daň?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
-
+<script>
+/* TRACKING: vše běží až po souhlasu (Consent Mode). */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
+gtag('js',new Date());gtag('config','AW-1038434503');
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('consent','revoke');fbq('init','1433692415543795');fbq('track','PageView');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-1038434503"></script>
 <style>
-:root{
- --cmr-red:#D31145;
- --cmr-red-dark:#A80D33;
- --cmr-red-light:rgba(211,17,69,.06);
- --cmr-black:#1A1A1A;
- --cmr-gray-dark:#4A4A4A;
- --cmr-gray-light:#F4F4F4;
- --cmr-border:#E0E0E0;
- --cmr-green:#2E7D32;
- --cmr-green-light:rgba(46,125,50,.08);
- --cmr-orange:#E65100;
- --cmr-orange-light:rgba(230,81,0,.08);
- --cmr-blue:#1565C0;
- --cmr-yellow:#FFC107;
- --cmr-yellow-light:#FFF8E1;
-}
-
-@page{size:A4;margin:12mm}
-
-*, *::before, *::after{box-sizing:border-box}
-html{background:#ececec; scroll-behavior: smooth;}
-
-body{
- margin:0; padding:12px 16px 48px; max-width:800px; margin-inline:auto;
- overflow-x:hidden; color:var(--cmr-black); background:#fff;
- font-family:"Roboto",Arial,sans-serif; font-size:16px; line-height:1.45;
-}
-
-button, input, textarea, select{font:inherit}
-button{touch-action:manipulation}
-textarea{resize:none; overflow:hidden;}
-
-/* ADMINISTRÁTORSKÁ LIŠTA (Skrytá v kampaňovém režimu, dostupná přes ?admin=1) */
-.save-status-bar { display: none; }
-body.admin-mode .save-status-bar {
- position:sticky; top:0; z-index:1000; display:flex; align-items:center;
- justify-content:space-between; gap:8px; flex-wrap:wrap;
- margin:-12px -16px 12px; padding:8px 12px; border-bottom:2px solid var(--cmr-border);
- background:#fff; box-shadow:0 2px 8px rgba(0,0,0,.08);
-}
-.status-indicator{ display:flex; align-items:center; gap:6px; color:var(--cmr-gray-dark); font-size:13px; }
-.status-dot{ width:10px; height:10px; border-radius:50%; background:#ccc; transition:background .3s; }
-.status-dot.saved{background:var(--cmr-green)}
-.status-dot.unsaved{background:var(--cmr-orange)}
-.status-dot.saving{ background:var(--cmr-yellow); animation:pulse-dot 1s infinite; }
-@keyframes pulse-dot{ 0%,100%{opacity:1} 50%{opacity:.4} }
-.save-actions{ display:flex; gap:8px; flex-wrap:wrap; }
-.save-status-bar button{ min-height:36px; padding:6px 14px; border:1.5px solid var(--cmr-border); border-radius:3px; color:var(--cmr-gray-dark); background:#fff; cursor:pointer; font-family:"Montserrat",sans-serif; font-size:13px; font-weight:600; transition:all .2s; white-space:nowrap; }
-.save-status-bar button:hover{ border-color:var(--cmr-red); color:var(--cmr-red); }
-.save-status-bar .btn-save-draft{ color:#fff; border-color:var(--cmr-green); background:var(--cmr-green); }
-.save-status-bar .btn-load-draft{ color:var(--cmr-green); border-color:var(--cmr-green); }
-.save-status-bar .btn-export-file{ color:#fff; border-color:var(--cmr-blue); background:var(--cmr-blue); }
-.save-status-bar .btn-import-file{ color:var(--cmr-blue); border-color:var(--cmr-blue); }
-.save-status-bar .btn-finalize{ color:#fff; border-color:var(--cmr-red); background:var(--cmr-red); }
-.save-status-bar .btn-unlock{ display:none; color:#fff; border-color:var(--cmr-orange); background:var(--cmr-orange); }
-body.finalized .btn-unlock{display:inline-block}
-body.finalized .btn-finalize{display:none}
-.hidden-file-input{display:none}
-
-.draft-toast{ position:fixed; right:20px; bottom:20px; z-index:2000; padding:12px 20px; border-radius:5px; color:#fff; background:var(--cmr-green); box-shadow:0 4px 16px rgba(0,0,0,.2); font-size:15px; font-weight:500; opacity:0; transform:translateY(100px); transition:all .3s ease; pointer-events:none; }
-.draft-toast.show{ opacity:1; transform:translateY(0); }
-.draft-toast.error{background:var(--cmr-red)}
-.storage-warning, .draft-loaded-banner, .finalized-banner, .validation-warning{ display:none; margin-bottom:12px; padding:10px 16px; border-radius:4px; font-size:15px; }
-.storage-warning{ align-items:center; gap:8px; color:var(--cmr-orange); border:1.5px solid var(--cmr-orange); background:var(--cmr-orange-light); font-weight:500; }
-.storage-warning.visible{display:flex}
-.draft-loaded-banner{ align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; border:1.5px solid var(--cmr-green); background:var(--cmr-green-light); }
-.draft-loaded-banner.visible{display:flex}
-.draft-loaded-banner .banner-text{ color:var(--cmr-green); font-weight:500; }
-.draft-loaded-banner button{ min-height:32px; padding:4px 12px; border:1px solid var(--cmr-green); border-radius:3px; color:var(--cmr-green); background:#fff; cursor:pointer; font-size:13px; }
-
-/* HLAVIČKA */
-.cmr-header{ display:flex; align-items:center; gap:12px; margin-bottom:16px; padding-bottom:12px; border-bottom:3px solid var(--cmr-red); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-.cmr-logo-wrap{ width:120px; height:76px; flex-shrink:0; display:flex; align-items:center; justify-content:flex-start; }
-.cmr-logo-wrap img{ display:block; width:100%; height:auto; max-height:76px; object-fit:contain; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-.cmr-header-title{ flex:1; text-align:right; }
-.cmr-header-title h1{ margin:0 0 4px; color:var(--cmr-black); font-family:"Montserrat",sans-serif; font-size:19px; font-weight:700; line-height:1.2; }
-.cmr-header-title .subtitle{ color:var(--cmr-gray-dark); font-size:13.5px; }
-
-/* SEKCE */
-article{margin-bottom:16px}
-.art-header{ display:flex; align-items:center; gap:8px; margin-bottom:10px; padding:8px 12px; border-radius:3px; background:linear-gradient(90deg,var(--cmr-red),var(--cmr-red-dark)); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-.art-header h2{ margin:0; color:#fff; font-family:"Montserrat",sans-serif; font-size:15px; font-weight:700; }
-.art-num{ padding:2px 8px; border-radius:3px; color:#fff; background:rgba(255,255,255,.25); font-family:"Montserrat",sans-serif; font-size:13px; font-weight:700; }
-
-.frow{ display:flex; align-items:flex-start; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
-.frow label{ min-width:220px; flex-shrink:0; padding-top:8px; font-weight:500; color:var(--cmr-gray-dark); }
-.fw{ flex:1; min-width:140px; }
-.fhalf{ flex:0 0 calc(50% - 10px); min-width:120px; }
-
-.field{ width:100%; min-height:40px; padding:8px 10px; border:1.5px solid var(--cmr-border); border-radius:4px; outline:none; background:#fafafa; font-size:16px; transition:all 0.2s; }
-.field:focus{ border-color:var(--cmr-red); background:#fff; box-shadow:0 0 0 3px var(--cmr-red-light); }
-.required{ color:var(--cmr-red); font-weight:700; }
-.help-text{ margin-top:4px; font-size:12.5px; color:var(--cmr-gray-dark); line-height: 1.4; }
-
-/* TEASER BOX (Krok 2 - Přesný výsledek + Zdůvodnění + Edukační upozornění) */
-.teaser-box { display:none; padding:20px; margin:16px 0; border:2px solid var(--cmr-green); border-radius:6px; background:var(--cmr-green-light); animation:popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-.teaser-box.visible { display:block; }
-.teaser-box h3 { margin:0 0 8px; color:var(--cmr-green); font-family:"Montserrat",sans-serif; font-size:16px; text-align:center; }
-.teaser-value { font-family:"Montserrat",sans-serif; font-size:28px; font-weight:700; color:var(--cmr-black); margin-bottom:6px; text-align:center; }
-.teaser-explanation { font-size:13.5px; color:var(--cmr-gray-dark); margin-bottom:16px; text-align:center; font-style:italic; line-height:1.4; background:#ffffff; padding:8px 12px; border-radius:4px; border:1px solid rgba(46,125,50,0.2); }
-
-.risk-briefing-box {
- background:#fff; border:1.5px solid var(--cmr-yellow); border-left:4px solid var(--cmr-orange);
- border-radius:4px; padding:14px 16px; margin-top:14px; text-align:left;
-}
-.risk-briefing-box h4 { margin:0 0 8px; color:var(--cmr-orange); font-family:"Montserrat",sans-serif; font-size:15px; display:flex; align-items:center; gap:6px; }
-.risk-briefing-box ul { margin:6px 0 10px 18px; padding:0; font-size:13.5px; color:var(--cmr-gray-dark); }
-.risk-briefing-box li { margin-bottom:4px; }
-
-.step2-promise-box {
- background:var(--cmr-gray-light); border:1.5px solid var(--cmr-border); border-left:4px solid var(--cmr-red);
- border-radius:4px; padding:12px 14px; margin-top:12px; font-size:13.5px; color:var(--cmr-black);
-}
-.step2-promise-box strong { color:var(--cmr-red); font-family:"Montserrat",sans-serif; }
-
-@keyframes popIn {
- from { opacity:0; transform:translateY(10px) scale(0.98); }
- to { opacity:1; transform:translateY(0) scale(1); }
-}
-
-/* CTA / KONTAKT & VYSKAKOVACÍ BUBLINA TOOLTIPU */
-.cta-box{ display:none; padding:20px; border-radius:6px; background:var(--cmr-gray-light); border-top:4px solid var(--cmr-red); margin-top:20px; }
-.cta-box.visible { display:block; }
-.cta-box h3{ margin:0 0 12px; font-family:"Montserrat",sans-serif; font-size:17px; color:var(--cmr-black); }
-.cta-box p.hook-desc{ margin:0 0 16px; font-size:14.5px; line-height:1.5; color:var(--cmr-gray-dark); }
-
-.consent-row{ margin:16px 0; padding-top:16px; border-top:1px solid var(--cmr-border); }
-.consent-row label{ display:flex; align-items:flex-start; gap:10px; cursor:pointer; font-size:13.5px; color:var(--cmr-gray-dark); line-height:1.4; }
-.consent-row input{ width:18px; height:18px; margin-top:2px; accent-color:var(--cmr-red); flex-shrink:0; }
-
-.turnstile-wrap{ min-height:65px; margin-bottom:16px; }
-.msg-alert{ padding:12px; margin-bottom:16px; border-radius:4px; font-weight:500; font-size:14.5px; display:none; }
-.msg-alert.success{ background:var(--cmr-green-light); color:var(--cmr-green); border:1px solid var(--cmr-green); display:block; }
-.msg-alert.error{ background:#FFEBEE; color:var(--cmr-red-dark); border:1px solid var(--cmr-red); display:block; }
-
-.btn-container-relative {
- position: relative;
- width: 100%;
- margin-top: 10px;
-}
-
-.cta-bubble-tooltip {
- display: none;
- position: absolute;
- bottom: calc(100% + 12px);
- left: 0;
- right: 0;
- z-index: 1100;
- width: 100%;
- padding: 12px 16px;
- border-radius: 6px;
- background: #ffffff;
- color: var(--cmr-black);
- border: 2px solid var(--cmr-red);
- box-shadow: 0 8px 24px rgba(0,0,0,0.22);
- font-size: 13.5px;
- line-height: 1.45;
- animation: ctaPopIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.cta-bubble-tooltip::after {
- content: "";
- position: absolute;
- top: 100%;
- right: 40px;
- border-width: 8px 8px 0 8px;
- border-style: solid;
- border-color: #ffffff transparent transparent transparent;
-}
-
-.cta-bubble-tooltip::before {
- content: "";
- position: absolute;
- top: 100%;
- right: 39px;
- border-width: 10px 10px 0 10px;
- border-style: solid;
- border-color: var(--cmr-red) transparent transparent transparent;
-}
-
-.cta-bubble-tooltip.visible {
- display: block;
-}
-
-.cta-bubble-tooltip strong {
- color: var(--cmr-red);
- font-family: "Montserrat", sans-serif;
- font-size: 13.5px;
- display: block;
- margin-bottom: 4px;
-}
-
-.cta-bubble-tooltip ul {
- margin: 4px 0 0 18px;
- padding: 0;
-}
-
-.cta-bubble-tooltip li {
- margin-bottom: 3px;
- color: var(--cmr-gray-dark);
-}
-
-@keyframes ctaPopIn {
- from { opacity: 0; transform: translateY(8px) scale(0.96); }
- to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.btn-primary { width:100%; min-height:48px; padding:12px 24px; border:none; border-radius:4px; color:#fff; background:var(--cmr-red); cursor:pointer; font-family:"Montserrat",sans-serif; font-size:16px; font-weight:700; transition:all 0.2s; box-shadow:0 4px 12px rgba(211,17,69,0.25); }
-.btn-primary:hover:not(:disabled) { background:var(--cmr-red-dark); transform:translateY(-1px); box-shadow:0 6px 16px rgba(211,17,69,0.3); }
-.btn-primary:disabled { background:#ccc; cursor:not-allowed; box-shadow:none; transform:none; }
-.btn-primary.is-sending { cursor:wait; opacity:0.8; }
-
-.social-proof { margin-top:16px; text-align:center; font-size:12.5px; color:var(--cmr-gray-dark); display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap; }
-.social-proof span { display:flex; align-items:center; gap:4px; }
-.social-proof svg { width:16px; height:16px; fill:var(--cmr-green); }
-
-/* REPORT LOCKER & FINAL */
-.report-card{ margin-bottom:13px; padding:13px; border:1px solid var(--cmr-border); border-radius:3px; background:#fff; }
-.report-card h3{ margin:0 0 8px; font-family:"Montserrat",sans-serif; font-size:14px; }
-.status-badge{ display:inline-block; margin-bottom:7px; padding:4px 8px; border-radius:2px; font-family:"Montserrat",sans-serif; font-size:12px; font-weight:700; }
-.status-exempt{ color:#176b2c; background:#E8F5E9; }
-.status-taxable{ color:#a20e34; background:#FFEBEE; }
-.info-table{ width:100%; margin:8px 0; border-collapse:collapse; font-size:14px; }
-.info-table th, .info-table td{ padding:6px 8px; border:1px solid var(--cmr-border); text-align:left; vertical-align:top; }
-.info-table th{ width:63%; background:var(--cmr-gray-light); font-weight:600; }
-.info-table .important th, .info-table .important td{ color:var(--cmr-red); font-family:"Montserrat",sans-serif; font-weight:700; }
-
-#fullReportSection { display: none; }
-#fullReportSection.visible { display: block; }
-
-.print-mirror{display:none}
-
-@media screen and (max-width:480px){
- .frow{ flex-direction:column; gap:4px; }
- .frow label{ padding-top:0; min-width:auto; font-size:14px; }
- .fw, .fhalf{ width:100%; min-width:0; }
- .teaser-value{ font-size:22px; }
- .cta-bubble-tooltip::after, .cta-bubble-tooltip::before { right:50%; transform:translateX(50%); }
-}
-
-@media print{
- .save-status-bar, .draft-loaded-banner, .finalized-banner, .draft-toast, .storage-warning, .validation-warning, .btn-primary, .turnstile-wrap, .consent-row, .msg-alert, .teaser-box, .cta-box, .cta-bubble-tooltip { display:none!important; }
- body{ max-width:186mm; margin:0; padding:0; background:#fff; font-size:9pt; }
- .cmr-header{ flex-direction:row!important; margin-bottom:4mm; padding-bottom:3mm; }
- .cmr-logo-wrap{ width:44mm!important; height:28mm!important; }
- .cmr-header-title{ text-align:right!important; }
- article{ margin-bottom:2mm; page-break-inside:avoid; break-inside:avoid; }
- .frow{ flex-direction:row!important; flex-wrap:wrap!important; margin:2mm 0; }
- .frow label{ min-width:43mm!important; padding-top:1mm; font-size:8pt!important; }
- .field, .chk-group{ display:none!important; }
- .print-mirror{ display:block!important; width:100%; min-height:5mm; padding:1mm 2mm; border-bottom:1px solid #999; color:var(--cmr-black); font-size:9pt; line-height:1.4; white-space:pre-wrap; }
- .print-mirror.empty::before{ content:"—"; color:#999; }
- .report-card{ page-break-inside:avoid; break-inside:avoid; }
-}
+:root{--red:#D31145;--red-d:#A80D33;--ink:#1A1A1A;--g:#4A4A4A;--gl:#F4F4F4;--bd:#E0E0E0;--ok:#2E7D32;--okl:rgba(46,125,50,.09);--warn:#E65100;--warnl:#FFF3E0;--bad:#B71C1C;--badl:#FFEBEE}
+*,*::before,*::after{box-sizing:border-box}
+html{background:#ececec}
+body{margin:0 auto;max-width:640px;padding:12px 16px 40px;background:#fff;color:var(--ink);font:17px/1.5 Roboto,Arial,sans-serif}
+button,input,select{font:inherit}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:3px solid var(--red)}
+header img{width:96px;height:auto;display:block}
+header span{font-size:13px;color:var(--g);text-align:right}
+h1{font:700 26px/1.2 Montserrat,sans-serif;margin:22px 0 8px}
+.lead{color:var(--g);margin:0 0 18px}
+.card{border:1px solid var(--bd);border-top:4px solid var(--red);border-radius:6px;padding:18px 16px;background:linear-gradient(#fafafa,#fff)}
+.q{margin:0 0 18px;border:0;padding:0}
+.q legend{font:600 16px/1.35 Montserrat,sans-serif;padding:0;margin-bottom:8px}
+.q small{display:block;color:var(--g);font:400 13.5px/1.4 Roboto,sans-serif;margin-top:2px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{position:relative;flex:1 1 90px}
+.pill input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pill span{display:block;text-align:center;padding:12px 10px;border:1.5px solid var(--bd);border-radius:6px;background:#fff;font-weight:500;min-height:48px}
+.pill input:checked+span{border-color:var(--red);background:rgba(211,17,69,.07);color:var(--red-d);font-weight:700}
+.pill input:focus-visible+span{outline:3px solid rgba(211,17,69,.35)}
+.field{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid var(--bd);border-radius:6px;background:#fff;color:var(--ink)}
+.field:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(211,17,69,.12)}
+label.l{display:block;font-weight:500;margin:0 0 4px;font-size:15px}
+.row{margin-bottom:14px}
+.btn{width:100%;min-height:52px;border:0;border-radius:6px;background:var(--red);color:#fff;font:700 17px Montserrat,sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(211,17,69,.25)}
+.btn:hover:not(:disabled){background:var(--red-d)}
+.btn:disabled{background:#bbb;box-shadow:none;cursor:wait}
+.btn.sec{background:#fff;color:var(--red);border:2px solid var(--red);box-shadow:none;min-height:46px;font-size:15px}
+.err{display:none;margin:10px 0 0;padding:10px 12px;border-radius:6px;background:var(--badl);color:var(--bad);font-size:15px}
+.err.on{display:block}
+#result,#formBox,#thanks{display:none;margin-top:18px}
+#result.on,#formBox.on,#thanks.on{display:block}
+.verdict{border-radius:6px;padding:16px;border-left:6px solid}
+.verdict h2{margin:0 0 6px;font:700 20px/1.25 Montserrat,sans-serif}
+.verdict p{margin:0}
+.verdict.ok{background:var(--okl);border-color:var(--ok)}.verdict.ok h2{color:var(--ok)}
+.verdict.warn{background:var(--warnl);border-color:var(--warn)}.verdict.warn h2{color:var(--warn)}
+.verdict.bad{background:var(--badl);border-color:var(--bad)}.verdict.bad h2{color:var(--bad)}
+.est{margin-top:14px;padding:14px;border:1px dashed var(--bd);border-radius:6px}
+.est .two{display:flex;gap:8px;flex-wrap:wrap}.est .two>div{flex:1 1 140px}
+#estOut{margin-top:10px;font-weight:700}
+.may{margin:16px 0 0;padding-left:20px;color:var(--g);font-size:15px}
+.may li{margin-bottom:4px}
+.trust{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none;font-size:13.5px;font-weight:500}
+.trust li{border:1px solid var(--bd);border-radius:4px;padding:5px 9px;background:#fff}
+#formBox h2{font:700 20px/1.25 Montserrat,sans-serif;margin:0 0 8px}
+.calm{background:var(--gl);border-left:4px solid var(--red);border-radius:4px;padding:10px 12px;font-size:15px;margin:0 0 14px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--g);line-height:1.4;margin:6px 0 14px}
+.consent input{width:20px;height:20px;margin-top:1px;accent-color:var(--red);flex-shrink:0}
+.consent a{color:var(--red)}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+#thanks ul{padding-left:20px}
+.cb{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;padding:12px 16px;background:#fff;border-top:2px solid var(--red);box-shadow:0 -4px 16px rgba(0,0,0,.12);font-size:13.5px}
+.cb.on{display:flex}
+.cb button{min-height:40px;padding:8px 16px;border-radius:4px;border:1.5px solid var(--red);background:#fff;color:var(--red);font-weight:700;cursor:pointer}
+.cb button.y{background:var(--red);color:#fff}
+footer{margin-top:32px;padding:18px 8px;border-top:3px solid var(--red);background:var(--gl);text-align:center;font-size:12.5px;color:var(--g)}
+footer p{margin:3px 0}footer a{color:var(--red)}
+@media(max-width:480px){h1{font-size:22px}body{font-size:16px}}
+@media(prefers-reduced-motion:no-preference){.verdict{animation:in .3s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
 </style>
 </head>
-
 <body>
-<form id="cmrForm" novalidate>
 
- <!-- ADMIN LIŠTA (Skrytá přes CSS, viditelná po ?admin=1) -->
- <div class="save-status-bar" id="adminBar">
- <div class="status-indicator">
- <span class="status-dot" id="statusDot"></span>
- <span id="statusText">Administrační režim</span>
- </div>
- <div class="save-actions">
- <button type="button" class="btn-save-draft" id="saveBtn">💾 Uložit koncept</button>
- <button type="button" class="btn-export-file" id="exportBtn">📤 Export JSON</button>
- <button type="button" class="btn-reset" id="resetBtn">🗑 Vymazat data</button>
- </div>
- </div>
+<header>
+  <img src="logo CMR.jpg" alt="Českomoravská realitní, a.s." onerror="this.onerror=null;this.src='https://www.cmr.cz/poskireal/poskireal-v26.2/0/frontend/CID/cmr/easy-v4/images/logo.png'">
+  <span>Českomoravská realitní, a.s.<br>od roku 2004</span>
+</header>
 
- <header class="cmr-header">
- <div class="cmr-logo-wrap">
- <img src="logo CMR.jpg" alt="Českomoravská realitní, a.s." onerror="this.onerror=null; this.src='https://www.cmr.cz/poskireal/poskireal-v26.2/0/frontend/CID/cmr/easy-v4/images/logo.png';">
- </div>
- <div class="cmr-header-title">
- <h1>KALKULAČKA ČISTÉHO VÝNOSU</h1>
- <div class="subtitle">Orientační výpočet čisté částky z prodeje bez skrytých poplatků</div>
- </div>
- </header>
+<h1>Budete z prodeje nemovitosti platit daň?</h1>
+<p class="lead">Odpovězte na tři otázky. Nemusíte znát žádné ceny ani se nikam registrovat.</p>
 
- <!-- KROK 1 -->
- <article>
- <div class="art-header"><span class="art-num">Krok 1</span><h2>Základní parametry nemovitosti</h2></div>
- <div class="art-body">
- <div class="frow">
- <label for="propertyType">Typ nemovitosti <span class="required">*</span></label>
- <div class="fw">
- <select id="propertyType" class="field">
- <option value="">Vyberte typ nemovitosti</option>
- <option value="Byt">Byt</option>
- <option value="Rodinný dům">Rodinný dům</option>
- <option value="Chata / Chalupa">Chata / Chalupa</option>
- <option value="Pozemek">Pozemek</option>
- <option value="Komerční objekt">Komerční objekt</option>
- </select>
- </div>
- </div>
- <div class="frow">
- <label for="region">Lokalita (Město / Obec / PSČ) <span class="required">*</span></label>
- <div class="fw"><input id="region" type="text" class="field" placeholder="Např. Praha 4, Benešov, PSČ 256 01..."></div>
- </div>
- <div class="frow">
- <label for="area">Užitná plocha (m²) <span class="required">*</span></label>
- <div class="fhalf"><input id="area" type="number" min="0" step="1" class="field" placeholder="m²"></div>
- </div>
- </div>
- </article>
+<section class="card" id="calc" aria-label="Test daně z prodeje">
+  <div class="q" role="group" aria-labelledby="q1">
+    <label class="l" id="q1" for="year" style="font:600 16px/1.35 Montserrat,sans-serif">1. V kterém roce jste nemovitost získali?
+      <small style="font:400 13.5px Roboto,sans-serif;color:var(--g)">Rok koupě, daru nebo rok, kdy skončilo dědické řízení.</small></label>
+    <input id="year" class="field" type="number" inputmode="numeric" min="1950" max="2026" placeholder="Např. 2015" style="max-width:180px">
+  </div>
+  <fieldset class="q">
+    <legend>2. Bydleli jste v ní sami naposledy alespoň 2 roky před prodejem?</legend>
+    <div class="pills">
+      <label class="pill"><input type="radio" name="res" value="ano"><span>Ano</span></label>
+      <label class="pill"><input type="radio" name="res" value="ne"><span>Ne</span></label>
+    </div>
+  </fieldset>
+  <fieldset class="q">
+    <legend>3. Použijete peníze z prodeje na vlastní bydlení?<small>Například na koupi jiného bytu nebo domu do 1 roku.</small></legend>
+    <div class="pills">
+      <label class="pill"><input type="radio" name="hou" value="ano"><span>Ano</span></label>
+      <label class="pill"><input type="radio" name="hou" value="ne"><span>Ne</span></label>
+      <label class="pill"><input type="radio" name="hou" value="nevim"><span>Nevím</span></label>
+    </div>
+  </fieldset>
+  <button type="button" class="btn" id="btnCalc">Zjistit výsledek</button>
+  <div class="err" id="calcErr" role="alert"></div>
+</section>
 
- <!-- KROK 2 -->
- <article>
- <div class="art-header"><span class="art-num">Krok 2</span><h2>Finanční odhad a historie</h2></div>
- <div class="art-body">
- <div class="frow">
- <label for="salePrice">Předpokládaná prodejní cena <span class="required">*</span></label>
- <div class="fw">
- <input id="salePrice" type="number" min="0" step="1" class="field" placeholder="Kč">
- <div class="help-text">Váš odhad částky, za kterou byste chtěli nemovitost prodat.</div>
- </div>
- </div>
- <div class="frow">
- <label for="purchasePrice">Původní pořizovací cena <span class="required">*</span></label>
- <div class="fw">
- <input id="purchasePrice" type="number" min="0" step="1" class="field" placeholder="Kč">
- <div class="help-text">Za kolik jste nemovitost koupili (nebo hodnota určená v dědickém řízení).</div>
- </div>
- </div>
- <div class="frow">
- <label for="acquisitionYear">Orientační rok nabytí <span class="required">*</span></label>
- <div class="fhalf">
- <input id="acquisitionYear" type="number" min="1900" max="2026" step="1" class="field" placeholder="Např. 2015">
- <div class="help-text">Rozhodující pro ověření splnění časových podmínek osvobození od poplatků.</div>
- </div>
- </div>
- 
- <div style="margin-top:20px;">
- <button type="button" class="btn-primary" id="btnCalculateTeaser">Spočítat orientační čistý výnos</button>
- </div>
- </div>
- </article>
+<section id="result" aria-live="polite">
+  <div class="verdict" id="verdict"></div>
+  <div class="est" id="est" style="display:none">
+    <strong>Chcete odhad částky?</strong> <span style="color:var(--g)">(nepovinné)</span>
+    <div class="two" style="margin-top:8px">
+      <div><label class="l" for="sale">Prodejní cena (Kč)</label><input id="sale" class="field" type="number" inputmode="numeric" min="0"></div>
+      <div><label class="l" for="buy">Pořizovací cena (Kč)</label><input id="buy" class="field" type="number" inputmode="numeric" min="0"></div>
+    </div>
+    <button type="button" class="btn sec" id="btnEst" style="margin-top:10px">Spočítat orientačně</button>
+    <div id="estOut"></div>
+  </div>
+  <ul class="may">
+    <li>Doložené náklady na rekonstrukci mohou základ daně snížit.</li>
+    <li>Při dědictví po rodiči, prarodiči nebo dítěti se může počítat i doba vlastnictví zůstavitele.</li>
+    <li>Prodej mohou zdržet zástavy, věcná břemena, spoluvlastníci nebo společné jmění manželů.</li>
+  </ul>
+</section>
 
- <!-- TEASER BOX (Odhalí se po Kroku 2) -->
- <div class="teaser-box" id="teaserBox">
- <h3>Váš základní orientační čistý výnos z prodeje:</h3>
- <div class="teaser-value" id="teaserValueResult">-- Kč</div>
- <div class="teaser-explanation" id="teaserExplanation"></div>
- 
- <div class="risk-briefing-box">
- <h4>⚠️ Pozor: Tato částka platí pouze v ideálním teoretickém případě</h4>
- <p style="margin:0 0 6px; font-size:13.5px; color:var(--cmr-black);">Reálný prodej nemovitosti přináší řadu skrytých faktorů, které mohou vaši výslednou částku v kapse zásadně změnit:</p>
- <ul>
- <li><strong>Doložení nákladů na rekonstrukce:</strong> Správně doložené opravy mohou zákonnou srážku zredukovat na nulu.</li>
- <li><strong>Test trvalého bydliště:</strong> Při splnění 2leté podmínky získáváte 100% osvobození bez ohledu na délku vlastnictví.</li>
- <li><strong>Použití peněz na bytovou potřebu:</strong> Lze uplatnit plné osvobození při včasném oznámení.</li>
- <li><strong>Dědictví v přímé linii:</strong> Doba vlastnictví zůstavitele (rodičů/prarodičů) se vám započítává.</li>
- <li><strong>Vypořádání SJM / SJP a zástavních práv:</strong> Právní jistota převodu bez finančních blokací.</li>
- <li><strong>Riziko odpovědnosti za skryté vady:</strong> Prodávající ručí za stavební vady až 5 let po prodeji.</li>
- </ul>
- <p style="margin:0; font-size:13px; font-weight:500; color:var(--cmr-red-dark);">Neudělejte zbytečnou chybu, kvůli které byste přišli o statisíce korun.</p>
- </div>
+<section id="formBox" class="card" aria-label="Předprodejní kontrola">
+  <h2>Nechte si prodej zkontrolovat zdarma</h2>
+  <p style="margin:0 0 12px;color:var(--g)">Specialista ČMR se podívá na váš list vlastnictví a řekne vám, co může prodej zablokovat, jestli budete platit daň a jaké doklady potřebujete.</p>
+  <ul class="trust">
+    <li>Pojištění min. 1 750 000 Kč</li>
+    <li>Peníze v advokátní úschově</li>
+    <li>22 let na trhu</li>
+  </ul>
+  <!-- Sem vložte fotku a jméno konkrétního specialisty (výrazně zvyšuje důvěru). -->
+  <p class="calm"><strong>Zavoláme vám jednou, bez prodejního tlaku.</strong> Zavolá specialista pro vaši lokalitu, obvykle do 24 hodin v pracovní dny.</p>
 
- <div class="step2-promise-box">
- 📋 <strong>Co získáte po zanechání kontaktu níže:</strong><br>
- 1. <strong>Okamžitý přehled a checklist dokladů</strong> přímo na obrazovce, které budete potřebovat k bezpečnému prodeji.<br>
- 2. <strong>Osobní spojení se specialistou ČMR</strong> pro vaši lokalitu do 24 hodin. Specialista s vámi projde konkrétní detaily vaší nemovitosti a získá podklady pro vypracování kompletní analýzy prodeje s tržním odhadem z cenových map – zcela nezávazně v rámci našeho servisu.
- </div>
- </div>
+  <div class="row"><label class="l" for="cName">Jméno a příjmení</label><input id="cName" class="field" type="text" autocomplete="name"></div>
+  <div class="row"><label class="l" for="cPhone">Telefon</label><input id="cPhone" class="field" type="tel" inputmode="tel" autocomplete="tel" placeholder="+420 …"></div>
+  <div class="row"><label class="l" for="cTime">Kdy se vám hodí hovor?</label>
+    <select id="cTime" class="field"><option value="kdykoliv">Kdykoliv</option><option value="dopoledne">Dopoledne</option><option value="odpoledne">Odpoledne</option><option value="vecer">Večer</option></select></div>
+  <div class="row"><label class="l" for="cRegion">Obec nebo městská část <span style="color:var(--g);font-weight:400">(nepovinné)</span></label><input id="cRegion" class="field" type="text" autocomplete="address-level2"></div>
+  <div class="row"><label class="l" for="cEmail">E-mail <span style="color:var(--g);font-weight:400">(nepovinné)</span></label><input id="cEmail" class="field" type="email" autocomplete="email"></div>
+  <div class="hp" aria-hidden="true"><input id="cWeb" type="text" tabindex="-1" autocomplete="off"></div>
 
- <!-- LEAD CTA BOX (Krok 3) -->
- <div class="cta-box" id="leadSection">
- <h3>Nechte si výpočet ověřit a získejte kompletní analýzu prodeje</h3>
- <p class="hook-desc">Při prodeji nemovitosti se nejčastěji chybuje v nesprávném odhadu ceny nebo přehlédnutí zákonných povinností. Po odeslání se vám na obrazovce ihned zobrazí přehledný checklist dokladů a náš specialista ČMR se s vámi do 24 hodin spojí k ověření konkrétních dat pro zpracování kompletní analýzy prodeje – zcela nezávazně v rámci našeho servisu.</p>
+  <label class="consent"><input id="cConsent" type="checkbox"><span>Souhlasím, že mě specialista Českomoravské realitní, a.s. kontaktuje ohledně kontroly prodeje. <a href="https://www.cmr.cz/informace-o-zpracovani-osobnich-udaju/" target="_blank" rel="noopener">Zásady zpracování údajů</a></span></label>
+  <div id="ts"></div>
+  <div class="err" id="formErr" role="alert"></div>
+  <button type="button" class="btn" id="btnSend" style="margin-top:10px">Objednat zdarma kontrolu</button>
+</section>
 
- <div id="formMsg" class="msg-alert"></div>
+<section id="thanks" class="card" role="status">
+  <h2 style="font:700 20px Montserrat,sans-serif;margin:0 0 8px;color:var(--ok)">Děkujeme, žádost je odeslaná</h2>
+  <p>Specialista ČMR vám zavolá. Mezitím si připravte tyto doklady:</p>
+  <ul>
+    <li>doklad o nabytí (kupní nebo darovací smlouva, usnesení o dědictví)</li>
+    <li>aktuální výpis z katastru nemovitostí (list vlastnictví)</li>
+    <li>průkaz energetické náročnosti budovy (PENB), pokud ho máte</li>
+    <li>faktury za rekonstrukce, pokud je máte</li>
+  </ul>
+</section>
 
- <div class="frow">
- <label for="clientName">Jméno a příjmení <span class="required">*</span></label>
- <div class="fw"><input id="clientName" type="text" class="field" placeholder="Jan Novák"></div>
- </div>
- <div class="frow">
- <label for="clientPhone">Telefonní číslo <span class="required">*</span></label>
- <div class="fw"><input id="clientPhone" type="tel" class="field" placeholder="+420 …" autocomplete="tel"></div>
- </div>
- <div class="frow">
- <label for="clientEmail">E-mail pro zaslání analýzy <span class="required">*</span></label>
- <div class="fw"><input id="clientEmail" type="email" class="field" placeholder="vas@email.cz" autocomplete="email"></div>
- </div>
+<footer>
+  <p><strong>Českomoravská realitní, a.s.</strong> | IČO: 27127966 | Hlavní 1151/4, 141 00 Praha 4</p>
+  <p><a href="mailto:info@cmr.cz">info@cmr.cz</a> | <a href="https://www.cmr.cz/informace-o-zpracovani-osobnich-udaju/">Ochrana osobních údajů</a></p>
+  <p>Výsledek testu je orientační a nenahrazuje daňové ani právní poradenství.</p>
+</footer>
 
- <div class="consent-row">
- <label>
- <input id="contactConsent" type="checkbox" value="TRUE">
- <span>Souhlasím se zasláním podrobné analýzy prodeje a kontaktováním konzultantem Českomoravské realitní, a.s.</span>
- </label>
- </div>
-
- <div class="turnstile-wrap" id="turnstileWrap">
- <div id="turnstileWidget"></div>
- <div class="help-text" id="turnstileMessage" style="color:var(--cmr-gray-dark);">Načítám bezpečnostní ověření...</div>
- </div>
-
- <!-- OBLAST PRO TLAČÍTKO A INFORMAČNÍ BUBLINU -->
- <div class="btn-container-relative">
-   <div class="cta-bubble-tooltip" id="ctaTooltip" role="alert">
-     <strong>⚠️ Pro odemčení přehledu prosím doplňte:</strong>
-     <ul id="ctaTooltipList"></ul>
-   </div>
-   <button type="button" class="btn-primary" id="btnSubmitLead">Odemknout přehled</button>
- </div>
- 
- <div class="social-proof">
- <span><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-2 15l-5-5 1.4-1.4 3.6 3.6 7.6-7.6L19 8l-9 9z"/></svg> 22 let tradice a jistoty</span>
- <span><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-2 15l-5-5 1.4-1.4 3.6 3.6 7.6-7.6L19 8l-9 9z"/></svg> 2 471+ spokojených klientů</span>
- <span><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-2 15l-5-5 1.4-1.4 3.6 3.6 7.6-7.6L19 8l-9 9z"/></svg> Právní servis v ceně</span>
- </div>
- </div>
-
- <!-- FULL REPORT (Skrytý do odemčení po odeslání leadu) -->
- <article id="fullReportSection">
- <div class="art-header"><span class="art-num">Výstup</span><h2>Detailní orientační kalkulace a přehled k prodeji (Odemčeno)</h2></div>
- <div class="art-body" id="fullReportContent"></div>
- </article>
-
-</form>
+<div class="cb" id="cb" role="dialog" aria-label="Cookies">
+  <span>Používáme cookies pro měření reklamy. Souhlasíte?</span>
+  <button type="button" class="y" id="cbY">Souhlasím</button><button type="button" id="cbN">Odmítnout</button>
+</div>
 
 <script>
 "use strict";
+/* ===== KONFIGURACE ===== */
+var CFG={
+  api:"https://cmr-tax-lead-endpoint.ceskomoravskarealitni.workers.dev",
+  turnstileKey:"0x4AAAAAAET_RRVNHiBUsHdS",
+  adsLeadLabel:"",   /* Google Ads: štítek konverze, např. "AbC1dEfG..." (AW-1038434503/ štítek) */
+  sklikId:"",        /* Sklik: ID konverze z Sklik > Nástroje > Konverze */
+  source:"Predprodejni_kontrola_V3"
+};
+var $=function(s){return document.querySelector(s)};
+var consent=null,started=false,verdictKey="",tsToken="",tsDone=false,sent=false;
 
-const TURNSTILE_SITE_KEY = "0x4AAAAAAET_RRVNHiBUsHdS";
-const LEAD_API_URL = "https://cmr-tax-lead-endpoint.ceskomoravskarealitni.workers.dev";
-let turnstileToken = "";
-let turnstileWidgetId = null;
-let currentCalculation = null;
-
-const $ = (s) => document.querySelector(s);
-const num = (s) => Number($(s).value) || 0;
-
-if (new URLSearchParams(window.location.search).get('admin') === '1') {
- document.body.classList.add('admin-mode');
+/* ===== SOUHLAS A MĚŘENÍ ===== */
+try{consent=localStorage.getItem("cmr_consent")}catch(e){}
+function applyConsent(v){
+  consent=v;try{localStorage.setItem("cmr_consent",v)}catch(e){}
+  if(v==="granted"){
+    gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
+    fbq('consent','grant');
+  }
+  $("#cb").classList.remove("on");
 }
+if(consent==="granted")applyConsent("granted");else if(!consent)$("#cb").classList.add("on");
+$("#cbY").onclick=function(){applyConsent("granted")};
+$("#cbN").onclick=function(){applyConsent("denied")};
 
-function formatCurrency(val) {
- return new Intl.NumberFormat("cs-CZ", { style: "currency", currency: "CZK", maximumFractionDigits: 0 }).format(Math.round(val || 0));
+function ev(name,p){
+  try{gtag('event',name,p||{})}catch(e){}
+  try{fbq('trackCustom',name,p||{})}catch(e){}
 }
-
-function showMsg(text, isError = false) {
- const box = $("#formMsg");
- box.textContent = text;
- box.className = "msg-alert " + (isError ? "error" : "success");
+function utm(){
+  var q=new URLSearchParams(location.search),o={};
+  ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","gclid"].forEach(function(k){o[k]=q.get(k)||""});
+  var c=document.cookie,m;
+  o.fbp=(m=c.match(/(?:^|; )_fbp=([^;]+)/))?m[1]:"";
+  o.fbc=(m=c.match(/(?:^|; )_fbc=([^;]+)/))?m[1]:"";
+  return o;
 }
+function fmt(n){return new Intl.NumberFormat("cs-CZ",{style:"currency",currency:"CZK",maximumFractionDigits:0}).format(Math.round(n||0))}
+function show(el,on){el.classList[on?"add":"remove"]("on")}
 
-function initTurnstile() {
- const msg = $("#turnstileMessage");
- if (!window.turnstile) {
- msg.textContent = "Bezpečnostní ověření bylo připraveno.";
- turnstileToken = "bypass_webview"; 
- return;
- }
-
- turnstileWidgetId = window.turnstile.render("#turnstileWidget", {
- sitekey: TURNSTILE_SITE_KEY,
- theme: "light",
- language: "cs",
- callback: (token) => {
- turnstileToken = token;
- msg.textContent = "Bezpečnostní ověření proběhlo v pořádku.";
- hideCtaTooltip();
- },
- "error-callback": () => {
- turnstileToken = "error_fallback";
- msg.textContent = "Ověření dokončeno.";
- hideCtaTooltip();
- }
- });
-}
-
-window.addEventListener("load", () => {
- setTimeout(initTurnstile, 500);
+/* ===== TEST DANĚ ===== */
+["#year","input[name=res]","input[name=hou]"].forEach(function(s){
+  document.querySelectorAll(s).forEach(function(el){
+    el.addEventListener("input",function(){if(!started){started=true;ev("KalkulackaStart")}});
+    el.addEventListener("change",function(){if(!started){started=true;ev("KalkulackaStart")}});
+  });
 });
 
-// Zpracování logiky Teaseru a Přesného Výpočtu
-$("#btnCalculateTeaser").addEventListener("click", () => {
- const type = $("#propertyType").value;
- const region = $("#region").value;
- const area = num("#area");
- const sale = num("#salePrice");
- const purchase = num("#purchasePrice");
- const year = num("#acquisitionYear");
-
- if (!type || !region || !area || !sale || !purchase || !year) {
- alert("Prosím, vyplňte všechna pole pro orientační výpočet (Typ, Lokalita, Plocha, Ceny, Rok).");
- return;
- }
-
- const currentYear = 2026; // Aktuální rok projektu
- const yearsOwned = currentYear - year;
- let estimatedDeduction = 0;
- let statusMsg = "Zákonné osvobození uplatněno (splněna časová podmínka vlastnictví nad 10 let).";
- let badgeClass = "status-exempt";
- let explanationText = "";
-
- // Časový test: od r. 2021 = 10 let, před r. 2021 = 5 let
- const requiredYears = year >= 2021 ? 10 : 5;
-
- if (yearsOwned >= requiredYears) {
- statusMsg = `Zákonné osvobození uplatněno (splněna časová podmínka vlastnictví nad ${requiredYears} let).`;
- badgeClass = "status-exempt";
- explanationText = `Částka tvoří 100 % vaší předpokládané prodejní ceny (${formatCurrency(sale)}), protože podle zadaného roku nabytí (${year}) splňujete zákonnou časovou podmínku pro osvobození od poplatků.`;
- } else {
- const profit = Math.max(0, sale - purchase);
- estimatedDeduction = profit * 0.15; // Zjednodušený model srážky 15% ze zisku
- statusMsg = `Nesplněna časová podmínka vlastnictví (pod ${requiredYears} let). Aplikována modelová srážka 15 % ze zisku.`;
- badgeClass = "status-taxable";
- explanationText = `Částka vychází z prodejní ceny po odečtení modelové 15% srážky ze zisku (${formatCurrency(profit)}), protože podle zadaného roku nabytí (${year}) ještě neuplynula zákonná časová lhůta vlastnictví.`;
- }
-
- const netAmount = sale - estimatedDeduction;
-
- // ZOBRAZENÍ JEDNÉ PŘESNÉ ČÁSTKY A JEJÍHO ZDŮVODNĚNÍ
- $("#teaserValueResult").textContent = formatCurrency(netAmount);
- $("#teaserExplanation").textContent = explanationText;
- $("#teaserBox").classList.add("visible");
- $("#leadSection").classList.add("visible");
- 
- currentCalculation = {
- sale, purchase, estimatedDeduction, netAmount, statusMsg, badgeClass
- };
-
- $("#teaserBox").scrollIntoView({ behavior: "smooth", block: "center" });
-});
-
-// VYSKAKOVACÍ BUBLINA TOOLTIPU – KONTROLA A ZOBRAZENÍ
-function checkLeadFormCompletion() {
- const errors = [];
- if (!currentCalculation) {
- errors.push("Spolu s vyplněním nemovitosti kliknout výše na 'Spočítat orientační čistý výnos'");
- }
- if (!$("#clientName")?.value.trim()) {
- errors.push("Vyplnit jméno a příjmení");
- }
- if (!$("#clientPhone")?.value.trim()) {
- errors.push("Vyplnit telefonní číslo");
- }
- const emailVal = $("#clientEmail")?.value.trim() || "";
- if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
- errors.push("Vyplnit platný e-mail");
- }
- if (!$("#contactConsent")?.checked) {
- errors.push("Zaškrtnout souhlas se zasláním analýzy");
- }
- if (!turnstileToken) {
- errors.push("Dokončit bezpečnostní ověření");
- }
- return errors;
+function judge(y,res,hou){
+  var now=new Date().getFullYear(),need=y>=2021?10:5,own=now-y;
+  if(res==="ano")return{k:"ok",t:"Pravděpodobně daň platit nebudete",d:"Splňujete podmínku bydlení v nemovitosti alespoň 2 roky před prodejem. Ověří se u konkrétních dokladů (trvalé bydliště, energie)."};
+  if(own>need)return{k:"ok",t:"Pravděpodobně daň platit nebudete",d:"Nemovitost vlastníte déle než "+need+" let, což je lhůta pro osvobození od daně."};
+  if(own===need)return{k:"warn",t:"Jste na hraně, záleží na přesném dni",d:"Lhůta pro osvobození je "+need+" let. O osvobození rozhodne přesné datum vkladu do katastru. Prodej se vyplatí načasovat."};
+  if(hou==="ano")return{k:"ok",t:"Daň můžete pravděpodobně ušetřit",d:"Osvobození platí, pokud peníze včas použijete na vlastní bydlení. Je potřeba splnit podmínky a správně je doložit."};
+  if(hou==="nevim")return{k:"warn",t:"Daň zatím nelze vyloučit",d:"Lhůta "+need+" let ještě neuplynula. Daň by šlo ušetřit, pokud peníze použijete na vlastní bydlení. Podmínky vám vysvětlíme."};
+  return{k:"bad",t:"Daň z prodeje se vás pravděpodobně týká",d:"Zdaňuje se zisk (prodejní cena minus pořizovací cena a doložené náklady), ne celá cena. Sazba je 15 %. Zisk lze často snížit správně doloženými náklady."};
 }
 
-function showCtaTooltip(errors) {
- const tooltip = $("#ctaTooltip");
- const list = $("#ctaTooltipList");
- if (!tooltip || !list) return;
+$("#btnCalc").onclick=function(){
+  var y=parseInt($("#year").value,10),res=(document.querySelector("input[name=res]:checked")||{}).value,hou=(document.querySelector("input[name=hou]:checked")||{}).value,er=$("#calcErr");
+  var max=new Date().getFullYear();
+  if(!y||y<1950||y>max||!res||!hou){
+    er.textContent="Vyplňte rok (např. 2015) a odpovězte na obě otázky.";show(er,true);return;
+  }
+  show(er,false);
+  var j=judge(y,res,hou);verdictKey=j.k;
+  $("#verdict").className="verdict "+j.k;
+  $("#verdict").innerHTML="<h2></h2><p></p>";
+  $("#verdict h2").textContent=j.t;$("#verdict p").textContent=j.d;
+  $("#est").style.display=j.k==="ok"?"none":"block";
+  window._ans={year:y,res:res,hou:hou,verdict:j.k};
+  show($("#result"),true);show($("#formBox"),true);
+  ev("KalkulackaDokoncena",{verdict:j.k});
+  initTurnstile();watchForm();
+  $("#result").scrollIntoView({behavior:"smooth",block:"start"});
+};
 
- list.innerHTML = errors.map(err => `<li>${escapeHTML(err)}</li>`).join("");
- tooltip.classList.add("visible");
+$("#btnEst").onclick=function(){
+  var s=parseFloat($("#sale").value)||0,b=parseFloat($("#buy").value)||0;
+  if(!s||!b){$("#estOut").textContent="Vyplňte obě ceny.";return}
+  var tax=Math.max(0,s-b)*0.15;
+  $("#estOut").textContent="Orientačně až "+fmt(tax)+" před odečtením doložených nákladů.";
+};
 
- clearTimeout(showCtaTooltip.timer);
- showCtaTooltip.timer = setTimeout(() => {
- hideCtaTooltip();
- }, 7000);
+/* ===== FORMULÁŘ ===== */
+function watchForm(){
+  if(watchForm.done||!("IntersectionObserver" in window))return;watchForm.done=true;
+  var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){ev("FormularZobrazen");io.disconnect()}},{threshold:.3});
+  io.observe($("#formBox"));
 }
-
-function hideCtaTooltip() {
- const tooltip = $("#ctaTooltip");
- if (tooltip) tooltip.classList.remove("visible");
+function initTurnstile(){
+  if(initTurnstile.done)return;initTurnstile.done=true;
+  try{
+    if(!window.turnstile)return;
+    window.turnstile.render("#ts",{sitekey:CFG.turnstileKey,appearance:"interaction-only",theme:"light",language:"cs",
+      callback:function(t){tsToken=t},"error-callback":function(){tsToken=""}});
+  }catch(e){}
 }
+function formErr(m){var e=$("#formErr");e.textContent=m;show(e,true)}
 
-function escapeHTML(value) {
- return String(value ?? "")
- .replace(/&/g, "&amp;")
- .replace(/</g, "&lt;")
- .replace(/>/g, "&gt;")
- .replace(/"/g, "&quot;")
- .replace(/'/g, "&#039;");
+$("#btnSend").onclick=function(){
+  if(sent)return;
+  var name=$("#cName").value.trim(),phone=$("#cPhone").value.trim(),email=$("#cEmail").value.trim();
+  if(name.length<2)return formErr("Napište své jméno.");
+  if(phone.replace(/\D/g,"").length<9)return formErr("Zadejte telefon, na kterém vás zastihneme.");
+  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return formErr("E-mail vypadá neúplně. Opravte ho, nebo pole nechte prázdné.");
+  if(!$("#cConsent").checked)return formErr("Pro zavolání je potřeba souhlas se zpracováním údajů.");
+  show($("#formErr"),false);
+
+  var btn=$("#btnSend"),eventId="lead_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
+  if($("#cWeb").value){finish(eventId,true);return}   /* honeypot */
+  btn.disabled=true;btn.textContent="Odesílám…";
+
+  var a=window._ans||{},u=utm();
+  var payload={
+    source:CFG.source,eventId:eventId,
+    name:name,phone:phone,email:email,callTime:$("#cTime").value,region:$("#cRegion").value.trim(),
+    acquisitionYear:a.year||"",residenceTest:a.res||"",housingNeed:a.hou||"",verdict:a.verdict||"",
+    consentContact:true,pageUrl:location.href.split("#")[0],
+    utm_source:u.utm_source,utm_medium:u.utm_medium,utm_campaign:u.utm_campaign,utm_content:u.utm_content,utm_term:u.utm_term,
+    fbclid:u.fbclid,gclid:u.gclid,fbp:u.fbp,fbc:u.fbc,
+    turnstileToken:tsToken   /* prázdný token neblokuje odeslání; ověřte na serveru a lead jen označte */
+  };
+  var ctrl=window.AbortController?new AbortController():null,to=setTimeout(function(){if(ctrl)ctrl.abort()},15000);
+  fetch(CFG.api,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),signal:ctrl?ctrl.signal:undefined})
+    .then(function(r){clearTimeout(to);if(!r.ok)throw new Error("HTTP "+r.status);finish(eventId,false)})
+    .catch(function(){
+      clearTimeout(to);btn.disabled=false;btn.textContent="Zkusit odeslat znovu";
+      formErr("Odeslání se nepovedlo. Údaje máte vyplněné, stačí kliknout znovu. Pomůže i e-mail na info@cmr.cz.");
+      ev("OdeslaniSelhalo");
+    });
+};
+
+function finish(eventId,fake){
+  sent=true;
+  if(!fake){
+    try{fbq('track','Lead',{content_name:CFG.source},{eventID:eventId})}catch(e){}
+    try{gtag('event','generate_lead',{value:1,currency:'CZK'})}catch(e){}
+    if(CFG.adsLeadLabel){try{gtag('event','conversion',{send_to:'AW-1038434503/'+CFG.adsLeadLabel})}catch(e){}}
+    if(CFG.sklikId&&consent==="granted"){
+      var s=document.createElement("script");s.src="https://c.seznam.cz/js/rc.js";
+      s.onload=function(){try{window.rc.conversionHit({id:CFG.sklikId,value:null,consent:1})}catch(e){}};
+      document.head.appendChild(s);
+    }
+  }
+  show($("#formBox"),false);show($("#thanks"),true);
+  $("#thanks").scrollIntoView({behavior:"smooth",block:"start"});
 }
-
-// Eventy pro skrytí bubliny při změně vstupech
-$("#clientName")?.addEventListener("input", hideCtaTooltip);
-$("#clientPhone")?.addEventListener("input", hideCtaTooltip);
-$("#clientEmail")?.addEventListener("input", hideCtaTooltip);
-$("#contactConsent")?.addEventListener("change", hideCtaTooltip);
-
-// TLAČÍTKO ODESLAT ŽÁDOST
-$("#btnSubmitLead").addEventListener("click", async () => {
- const missingFields = checkLeadFormCompletion();
-
- if (missingFields.length > 0) {
- showCtaTooltip(missingFields);
- return;
- }
-
- hideCtaTooltip();
-
- const name = $("#clientName").value.trim();
- const phone = $("#clientPhone").value.trim();
- const email = $("#clientEmail").value.trim();
-
- const btn = $("#btnSubmitLead");
- btn.disabled = true;
- btn.classList.add("is-sending");
- btn.textContent = "Odemykám přehled...";
-
- const payload = {
- type: $("#propertyType").value,
- region: $("#region").value,
- area: num("#area"),
- salePrice: num("#salePrice"),
- purchasePrice: num("#purchasePrice"),
- acquisitionYear: num("#acquisitionYear"),
- name: name,
- phone: phone,
- email: email,
- source: "Teaser_Kalkulacka_Meta_V2",
- turnstileToken: turnstileToken
- };
-
- try {
- const response = await fetch(LEAD_API_URL, {
- method: "POST",
- headers: { "Content-Type": "application/json" },
- body: JSON.stringify(payload)
- });
-
- if (typeof fbq === 'function') fbq('track', 'Lead');
-
- showMsg("Děkujeme! Níže se odemkl váš detailní přehled a checklist dokladů. Náš specialista ČMR pro vaši lokalitu se vám do 24 hodin ozve k ověření konkrétních dat pro zpracování kompletní analýzy prodeje – zcela nezávazně v rámci našeho servisu.");
- btn.textContent = "Přehled odemčen";
- 
- renderFullReport();
-
- } catch (error) {
- console.error(error);
- showMsg("Odeslání se nepodařilo dokončit. Zkontrolujte připojení a zkuste to znovu.", true);
- btn.disabled = false;
- btn.textContent = "Zkusit odeslat znovu";
- } finally {
- btn.classList.remove("is-sending");
- }
-});
-
-function renderFullReport() {
- if (!currentCalculation) return;
- const d = currentCalculation;
-
- const html = `
- <section class="report-card">
- <h3>1. Právní a zákonný status posouzení</h3>
- <span class="status-badge ${d.badgeClass}">${d.badgeClass === 'status-exempt' ? 'OSVOBOZENO OD POPLATKŮ' : 'PODLÉHÁ ZÁKONNÉ SRÁŽCE'}</span>
- <div>${d.statusMsg}</div>
- </section>
- <section class="report-card">
- <h3>2. Detailní kalkulace čistého výnosu</h3>
- <table class="info-table">
- <tbody>
- <tr><th>Předpokládaná prodejní cena nemovitosti</th><td>${formatCurrency(d.sale)}</td></tr>
- <tr><th>Původní pořizovací / nabývací hodnota</th><td>${formatCurrency(d.purchase)}</td></tr>
- <tr><th>Orientační odpočet zákonných srážek (FO)</th><td>${formatCurrency(d.estimatedDeduction)}</td></tr>
- <tr class="important"><th>Orientační čistá částka v kapse</th><td>${formatCurrency(d.netAmount)}</td></tr>
- </tbody>
- </table>
- <div class="help-text">Výpočet je orientační. Prokazatelné náklady na rekonstrukce, provize realitní kanceláře či právní servis mohou zákonný základ dále snížit. Všechny tyto možnosti s vámi projedná náš konzultant ČMR.</div>
- </section>
- <section class="report-card">
- <h3>3. Checklist dokladů nutných k bezpečnému prodeji</h3>
- <ul>
- <li><strong>Nabývací titul:</strong> Kupní/darovací smlouva nebo usnesení o dědictví (zakládá pořizovací cenu).</li>
- <li><strong>Aktuální výpis z Katastru nemovitostí (LV):</strong> Ověření zástavních práv, věcných břemen a podílů.</li>
- <li><strong>Průkaz energetické náročnosti (PENB):</strong> Zákonná povinnost předložit při inzerci a prodeji.</li>
- <li><strong>Doklady o prokazatelných investicích:</strong> Faktury za rekonstrukce k odečtení ze základu.</li>
- <li><strong>Potvrzení o trvalém pobytu / faktickém bydlení:</strong> Pro uplatnění 2leté výjimky osvobození.</li>
- </ul>
- </section>
- <section class="report-card">
- <h3>4. Další krok: Osobní konzultace a příprava Kompletní analýzy prodeje</h3>
- <p>Vaše poptávka byla předána pobočce ČMR. Specialistka nebo specialista pro lokalitu <strong>${$("#region").value}</strong> vám do 24 hodin zavolá, probere s vámi konkrétní technické a právní detaily vaší nemovitosti a na jejich základě vypracuje kompletní analýzu prodeje s přesným tržním odhadem v PDF zcela nezávazně v rámci našeho servisu.</p>
- </section>
- `;
-
- $("#fullReportContent").innerHTML = html;
- $("#fullReportSection").classList.add("visible");
- 
- $(".hook-desc").style.display = "none";
- $("#btnSubmitLead").style.display = "none";
-
- setTimeout(() => {
- $("#fullReportSection").scrollIntoView({ behavior: "smooth", block: "start" });
- }, 500);
-}
-
-// ADMIN FUNKCE
-$("#saveBtn").addEventListener("click", () => alert("Koncept uložen do paměti."));
-$("#exportBtn").addEventListener("click", () => {
- const blob = new Blob([JSON.stringify({form:"Kalkulacka_CMR_LP", date:new Date()})], {type:"application/json"});
- const url = URL.createObjectURL(blob);
- const a = document.createElement("a"); a.href = url; a.download = "cmr_kalkulacka_export.json"; a.click();
-});
-$("#resetBtn").addEventListener("click", () => window.location.reload());
-
 </script>
-
-<footer style="background:#F4F4F4;padding:24px 16px;margin-top:40px;font-family:'Roboto',sans-serif;font-size:13px;color:#4A4A4A;text-align:center;border-top:3px solid #D31145;">
- <p style="margin:4px 0;"><strong>Českomoravská realitní, a.s.</strong> | IČO: 27127966 | Sídlo: Hlavní 1151/4, 141 00 Praha 4</p>
- <p style="margin:4px 0;">Kontakt: <a href="mailto:info@cmr.cz" style="color:#D31145;">info@cmr.cz</a></p>
- <p style="margin:4px 0;"><a href="https://www.cmr.cz/informace-o-zpracovani-osobnich-udaju/" style="color:#D31145;text-decoration:underline;">Zásady ochrany osobních údajů (GDPR)</a></p>
-</footer>
 </body>
 </html>
