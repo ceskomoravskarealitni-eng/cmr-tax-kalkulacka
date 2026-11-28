@@ -1,336 +1,2321 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-1038434503"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-1038434503');
+</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<meta name="description" content="Zjistěte za 30 vteřin, jestli budete z prodeje nemovitosti platit daň. Tři otázky, bez uvádění cen.">
-<title>ČMR | Budete z prodeje nemovitosti platit daň?</title>
+<meta name="description" content="CMR – daňová kalkulačka čistého výnosu a právní audit prodeje nemovitosti.">
+<title>CMR | Daňová kalkulačka čistého výnosu a právní audit</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
-<script>
-/* TRACKING: vše běží až po souhlasu (Consent Mode). */
-window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
-gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
-gtag('js',new Date());gtag('config','AW-1038434503');
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('consent','revoke');fbq('init','1433692415543795');fbq('track','PageView');
-</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-1038434503"></script>
+
 <style>
-:root{--red:#D31145;--red-d:#A80D33;--ink:#1A1A1A;--g:#4A4A4A;--gl:#F4F4F4;--bd:#E0E0E0;--ok:#2E7D32;--okl:rgba(46,125,50,.09);--warn:#E65100;--warnl:#FFF3E0;--bad:#B71C1C;--badl:#FFEBEE}
-*,*::before,*::after{box-sizing:border-box}
+:root{
+  --cmr-red:#D31145;
+  --cmr-red-dark:#A80D33;
+  --cmr-red-light:rgba(211,17,69,.06);
+  --cmr-black:#1A1A1A;
+  --cmr-gray-dark:#4A4A4A;
+  --cmr-gray-light:#F4F4F4;
+  --cmr-border:#E0E0E0;
+  --cmr-green:#2E7D32;
+  --cmr-green-light:rgba(46,125,50,.08);
+  --cmr-orange:#E65100;
+  --cmr-orange-light:rgba(230,81,0,.08);
+  --cmr-blue:#1565C0;
+  --cmr-yellow:#FFC107;
+  --cmr-yellow-light:#FFF8E1;
+}
+
+@page{size:A4;margin:12mm}
+
+*,
+*::before,
+*::after{box-sizing:border-box}
+
 html{background:#ececec}
-body{margin:0 auto;max-width:640px;padding:12px 16px 40px;background:#fff;color:var(--ink);font:17px/1.5 Roboto,Arial,sans-serif}
-button,input,select{font:inherit}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:3px solid var(--red)}
-header img{width:96px;height:auto;display:block}
-header span{font-size:13px;color:var(--g);text-align:right}
-h1{font:700 26px/1.2 Montserrat,sans-serif;margin:22px 0 8px}
-.lead{color:var(--g);margin:0 0 18px}
-.card{border:1px solid var(--bd);border-top:4px solid var(--red);border-radius:6px;padding:18px 16px;background:linear-gradient(#fafafa,#fff)}
-.q{margin:0 0 18px;border:0;padding:0}
-.q legend{font:600 16px/1.35 Montserrat,sans-serif;padding:0;margin-bottom:8px}
-.q small{display:block;color:var(--g);font:400 13.5px/1.4 Roboto,sans-serif;margin-top:2px}
-.pills{display:flex;gap:8px;flex-wrap:wrap}
-.pill{position:relative;flex:1 1 90px}
-.pill input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.pill span{display:block;text-align:center;padding:12px 10px;border:1.5px solid var(--bd);border-radius:6px;background:#fff;font-weight:500;min-height:48px}
-.pill input:checked+span{border-color:var(--red);background:rgba(211,17,69,.07);color:var(--red-d);font-weight:700}
-.pill input:focus-visible+span{outline:3px solid rgba(211,17,69,.35)}
-.field{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid var(--bd);border-radius:6px;background:#fff;color:var(--ink)}
-.field:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(211,17,69,.12)}
-label.l{display:block;font-weight:500;margin:0 0 4px;font-size:15px}
-.row{margin-bottom:14px}
-.btn{width:100%;min-height:52px;border:0;border-radius:6px;background:var(--red);color:#fff;font:700 17px Montserrat,sans-serif;cursor:pointer;box-shadow:0 4px 12px rgba(211,17,69,.25)}
-.btn:hover:not(:disabled){background:var(--red-d)}
-.btn:disabled{background:#bbb;box-shadow:none;cursor:wait}
-.btn.sec{background:#fff;color:var(--red);border:2px solid var(--red);box-shadow:none;min-height:46px;font-size:15px}
-.err{display:none;margin:10px 0 0;padding:10px 12px;border-radius:6px;background:var(--badl);color:var(--bad);font-size:15px}
-.err.on{display:block}
-#result,#formBox,#thanks{display:none;margin-top:18px}
-#result.on,#formBox.on,#thanks.on{display:block}
-.verdict{border-radius:6px;padding:16px;border-left:6px solid}
-.verdict h2{margin:0 0 6px;font:700 20px/1.25 Montserrat,sans-serif}
-.verdict p{margin:0}
-.verdict.ok{background:var(--okl);border-color:var(--ok)}.verdict.ok h2{color:var(--ok)}
-.verdict.warn{background:var(--warnl);border-color:var(--warn)}.verdict.warn h2{color:var(--warn)}
-.verdict.bad{background:var(--badl);border-color:var(--bad)}.verdict.bad h2{color:var(--bad)}
-.est{margin-top:14px;padding:14px;border:1px dashed var(--bd);border-radius:6px}
-.est .two{display:flex;gap:8px;flex-wrap:wrap}.est .two>div{flex:1 1 140px}
-#estOut{margin-top:10px;font-weight:700}
-.may{margin:16px 0 0;padding-left:20px;color:var(--g);font-size:15px}
-.may li{margin-bottom:4px}
-.trust{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none;font-size:13.5px;font-weight:500}
-.trust li{border:1px solid var(--bd);border-radius:4px;padding:5px 9px;background:#fff}
-#formBox h2{font:700 20px/1.25 Montserrat,sans-serif;margin:0 0 8px}
-.calm{background:var(--gl);border-left:4px solid var(--red);border-radius:4px;padding:10px 12px;font-size:15px;margin:0 0 14px}
-.consent{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--g);line-height:1.4;margin:6px 0 14px}
-.consent input{width:20px;height:20px;margin-top:1px;accent-color:var(--red);flex-shrink:0}
-.consent a{color:var(--red)}
-.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
-#thanks ul{padding-left:20px}
-.cb{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;padding:12px 16px;background:#fff;border-top:2px solid var(--red);box-shadow:0 -4px 16px rgba(0,0,0,.12);font-size:13.5px}
-.cb.on{display:flex}
-.cb button{min-height:40px;padding:8px 16px;border-radius:4px;border:1.5px solid var(--red);background:#fff;color:var(--red);font-weight:700;cursor:pointer}
-.cb button.y{background:var(--red);color:#fff}
-footer{margin-top:32px;padding:18px 8px;border-top:3px solid var(--red);background:var(--gl);text-align:center;font-size:12.5px;color:var(--g)}
-footer p{margin:3px 0}footer a{color:var(--red)}
-@media(max-width:480px){h1{font-size:22px}body{font-size:16px}}
-@media(prefers-reduced-motion:no-preference){.verdict{animation:in .3s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+
+body{
+  margin:0;
+  padding:12px 16px 48px;
+  max-width:800px;
+  margin-inline:auto;
+  overflow-x:hidden;
+  color:var(--cmr-black);
+  background:#fff;
+  font-family:"Roboto",Arial,sans-serif;
+  font-size:16px;
+  line-height:1.45;
+}
+
+button,
+input,
+textarea,
+select{font:inherit}
+
+button{touch-action:manipulation}
+
+textarea{
+  resize:none;
+  overflow:hidden;
+}
+
+/* ─────────────────────────────────────────
+   OZNÁMENÍ
+───────────────────────────────────────── */
+.draft-toast{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  z-index:2000;
+  padding:12px 20px;
+  border-radius:5px;
+  color:#fff;
+  background:var(--cmr-green);
+  box-shadow:0 4px 16px rgba(0,0,0,.2);
+  font-size:15px;
+  font-weight:500;
+  opacity:0;
+  transform:translateY(100px);
+  transition:all .3s ease;
+  pointer-events:none;
+}
+
+.draft-toast.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.draft-toast.error{background:var(--cmr-red)}
+.draft-toast.info{background:var(--cmr-blue)}
+
+.storage-warning,
+.draft-loaded-banner,
+.finalized-banner,
+.validation-warning,
+.lead-success,
+.lead-error{
+  display:none;
+  margin-bottom:12px;
+  padding:10px 16px;
+  border-radius:4px;
+  font-size:15px;
+}
+
+.storage-warning{
+  align-items:center;
+  gap:8px;
+  color:var(--cmr-orange);
+  border:1.5px solid var(--cmr-orange);
+  background:var(--cmr-orange-light);
+  font-weight:500;
+}
+
+.storage-warning.visible{display:flex}
+
+.draft-loaded-banner{
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  border:1.5px solid var(--cmr-green);
+  background:var(--cmr-green-light);
+}
+
+.draft-loaded-banner.visible{display:flex}
+
+.draft-loaded-banner .banner-text{
+  color:var(--cmr-green);
+  font-weight:500;
+}
+
+.draft-loaded-banner button{
+  min-height:32px;
+  padding:4px 12px;
+  border:1px solid var(--cmr-green);
+  border-radius:3px;
+  color:var(--cmr-green);
+  background:#fff;
+  cursor:pointer;
+  font-size:13px;
+}
+
+.finalized-banner{
+  border:2px solid var(--cmr-yellow);
+  color:var(--cmr-orange);
+  background:var(--cmr-yellow-light);
+  text-align:center;
+  font-size:16px;
+  font-weight:600;
+}
+
+body.finalized .finalized-banner{display:block}
+
+.validation-warning{
+  border-left:3px solid var(--cmr-red);
+  background:#FFEBEE;
+}
+
+.validation-warning.visible{display:block}
+
+.validation-warning ul{
+  margin:4px 0 0 20px;
+  padding:0;
+}
+
+.validation-warning li{
+  color:var(--cmr-red);
+  font-size:13px;
+}
+
+.lead-success{
+  border-left:3px solid var(--cmr-green);
+  color:#176b2c;
+  background:var(--cmr-green-light);
+  font-weight:500;
+}
+
+.lead-error{
+  border-left:3px solid var(--cmr-red);
+  color:#a20e34;
+  background:#FFEBEE;
+}
+
+.lead-success.visible,
+.lead-error.visible{display:block}
+
+/* ─────────────────────────────────────────
+   HLAVIČKA
+───────────────────────────────────────── */
+.cmr-header{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:10px;
+  padding-bottom:10px;
+  border-bottom:3px solid var(--cmr-red);
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+
+.cmr-logo-wrap{
+  width:130px;
+  height:80px;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+}
+
+.cmr-logo-wrap img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:80px;
+  object-fit:contain;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+
+.cmr-header-title{
+  flex:1;
+  text-align:right;
+}
+
+.cmr-header-title h1{
+  margin:0 0 4px;
+  color:var(--cmr-black);
+  font-family:"Montserrat",sans-serif;
+  font-size:19px;
+  font-weight:700;
+  line-height:1.2;
+}
+
+.cmr-header-title .subtitle{
+  color:var(--cmr-gray-dark);
+  font-size:13px;
+  line-height:1.35;
+}
+
+.document-id{
+  margin-top:4px;
+  color:var(--cmr-red);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.04em;
+}
+
+/* ─────────────────────────────────────────
+   SEKCE
+───────────────────────────────────────── */
+article{margin-bottom:12px}
+
+.art-header{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:8px;
+  padding:6px 10px;
+  border-radius:2px;
+  background:linear-gradient(90deg,var(--cmr-red),var(--cmr-red-dark));
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+
+.art-header h2{
+  margin:0;
+  color:#fff;
+  font-family:"Montserrat",sans-serif;
+  font-size:15px;
+  font-weight:700;
+}
+
+.art-num{
+  padding:1px 7px;
+  border-radius:2px;
+  color:#fff;
+  background:rgba(255,255,255,.2);
+  font-family:"Montserrat",sans-serif;
+  font-size:13px;
+  font-weight:700;
+  white-space:nowrap;
+}
+
+.art-body p{
+  margin:0 0 6px;
+  text-align:justify;
+}
+
+.art-body ul{
+  margin:4px 0 6px 20px;
+  padding:0;
+}
+
+.art-body li{
+  margin-bottom:3px;
+  text-align:justify;
+}
+
+/* ─────────────────────────────────────────
+   POLE
+───────────────────────────────────────── */
+.frow{
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:6px;
+}
+
+.frow label{
+  min-width:215px;
+  flex-shrink:0;
+  padding-top:6px;
+  color:var(--cmr-gray-dark);
+  font-size:15px;
+  font-weight:500;
+  white-space:nowrap;
+}
+
+.fw{
+  min-width:120px;
+  flex:1;
+}
+
+.fhalf{
+  min-width:100px;
+  flex:0 0 calc(50% - 80px);
+}
+
+.field{
+  display:block;
+  width:100%;
+  min-height:35px;
+  padding:6px 8px;
+  border:0;
+  border-bottom:1.5px solid #bbb;
+  border-radius:0;
+  outline:none;
+  color:var(--cmr-black);
+  background:#fafafa;
+  font-family:"Roboto",Arial,sans-serif;
+  font-size:16px;
+  line-height:1.5;
+}
+
+.field:focus{
+  border-bottom-color:var(--cmr-red);
+  background:var(--cmr-red-light);
+}
+
+textarea.field{
+  word-wrap:break-word;
+  overflow-wrap:break-word;
+  white-space:pre-wrap;
+}
+
+input[type="number"].field{text-align:right}
+input[type="date"].field{cursor:pointer}
+select.field{cursor:pointer}
+
+.field[readonly]{
+  color:var(--cmr-gray-dark);
+  border-bottom-color:#ddd;
+  background:transparent;
+}
+
+.required{
+  color:var(--cmr-red);
+  font-weight:700;
+}
+
+.help-text{
+  margin-top:4px;
+  color:var(--cmr-gray-dark);
+  font-size:12px;
+}
+
+.chk-group{
+  display:flex;
+  gap:8px 20px;
+  flex-wrap:wrap;
+  margin:6px 0;
+}
+
+.chk-group label{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  min-width:auto;
+  padding-top:0;
+  color:var(--cmr-black);
+  cursor:pointer;
+  font-size:16px;
+  font-weight:400;
+  white-space:normal;
+}
+
+.chk-group input[type="checkbox"],
+.chk-group input[type="radio"]{
+  width:18px;
+  height:18px;
+  flex-shrink:0;
+  accent-color:var(--cmr-red);
+}
+
+.warning-box,
+.success-box,
+.info-box,
+.entity-box{
+  margin:8px 0;
+  padding:8px 12px;
+  border-radius:0 2px 2px 0;
+  font-size:15px;
+}
+
+.warning-box{
+  border-left:3px solid var(--cmr-yellow);
+  background:var(--cmr-yellow-light);
+}
+
+.success-box{
+  border-left:3px solid var(--cmr-green);
+  background:var(--cmr-green-light);
+}
+
+.info-box{
+  border-left:3px solid var(--cmr-blue);
+  background:#E8F1FC;
+}
+
+.entity-box{
+  border:1px solid var(--cmr-border);
+  border-left:3px solid var(--cmr-red);
+  background:#fafafa;
+}
+
+.entity-box strong{
+  color:var(--cmr-red);
+  font-family:"Montserrat",sans-serif;
+}
+
+/* ─────────────────────────────────────────
+   VÝPOČET A REPORT
+───────────────────────────────────────── */
+.calculation-controls{
+  display:flex;
+  justify-content:flex-end;
+  margin-top:12px;
+}
+
+.btn-calculate,
+.btn-lead-submit{
+  min-height:42px;
+  padding:9px 18px;
+  border:1.5px solid var(--cmr-red);
+  border-radius:3px;
+  color:#fff;
+  background:var(--cmr-red);
+  cursor:pointer;
+  font-family:"Montserrat",sans-serif;
+  font-size:14px;
+  font-weight:700;
+  transition:filter .2s,opacity .2s;
+}
+
+.btn-calculate:hover,
+.btn-lead-submit:hover:not(:disabled){
+  filter:brightness(.94);
+}
+
+.btn-lead-submit:disabled{
+  border-color:#bbb;
+  color:#777;
+  background:#e5e5e5;
+  cursor:not-allowed;
+}
+
+.btn-lead-submit.is-sending{
+  cursor:wait;
+  opacity:.72;
+}
+
+.report-empty{
+  padding:16px;
+  color:var(--cmr-gray-dark);
+  background:var(--cmr-gray-light);
+  text-align:center;
+  font-size:14px;
+}
+
+.report-card{
+  margin-bottom:13px;
+  padding:13px;
+  border:1px solid var(--cmr-border);
+  border-radius:3px;
+}
+
+.report-card h3{
+  margin:0 0 8px;
+  font-family:"Montserrat",sans-serif;
+  font-size:14px;
+}
+
+.status-badge{
+  display:inline-block;
+  margin-bottom:7px;
+  padding:4px 8px;
+  border-radius:2px;
+  font-family:"Montserrat",sans-serif;
+  font-size:12px;
+  font-weight:700;
+}
+
+.status-exempt{
+  color:#176b2c;
+  background:#E8F5E9;
+}
+
+.status-conditional{
+  color:#9a6000;
+  background:var(--cmr-yellow-light);
+}
+
+.status-taxable{
+  color:#a20e34;
+  background:#FFEBEE;
+}
+
+.info-table{
+  width:100%;
+  margin:8px 0;
+  border-collapse:collapse;
+  font-size:15px;
+}
+
+.info-table th,
+.info-table td{
+  padding:6px 8px;
+  border:1px solid var(--cmr-border);
+  text-align:left;
+  vertical-align:top;
+}
+
+.info-table th{
+  width:63%;
+  background:var(--cmr-gray-light);
+  font-weight:600;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+
+.info-table .important th,
+.info-table .important td{
+  color:var(--cmr-red);
+  font-family:"Montserrat",sans-serif;
+  font-weight:700;
+}
+
+/* ─────────────────────────────────────────
+   NOVÝ HOOK BLOK
+───────────────────────────────────────── */
+#leadHook{
+  display:none;
+  margin:18px 0 14px;
+  padding:15px;
+  border:1px solid var(--cmr-border);
+  border-left:4px solid var(--cmr-red);
+  background:var(--cmr-gray-light);
+}
+
+#leadHook.visible{display:block}
+
+#leadHook h3{
+  margin:0 0 8px;
+  color:var(--cmr-black);
+  font-family:"Montserrat",sans-serif;
+  font-size:16px;
+  font-weight:700;
+}
+
+#leadHook p{
+  margin:0 0 12px;
+  color:var(--cmr-black);
+  text-align:left;
+}
+
+.hook-emphasis{
+  padding:12px;
+  border-left:3px solid var(--cmr-red);
+  background:#fff;
+  color:var(--cmr-black);
+  white-space:pre-line;
+}
+
+/* ─────────────────────────────────────────
+   CTA / KONTAKT
+───────────────────────────────────────── */
+.cta-box{
+  padding:15px;
+  border-radius:3px;
+  color:#fff;
+  background:var(--cmr-red);
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+
+.cta-box h3{
+  margin:0 0 8px;
+  color:#fff;
+  font-family:"Montserrat",sans-serif;
+  font-size:15px;
+}
+
+.cta-box p{
+  margin:0 0 12px;
+  text-align:left;
+}
+
+.cta-box .frow{margin-bottom:7px}
+
+.cta-box .frow > label{
+  padding-top:7px;
+  color:#fff;
+}
+
+.cta-box .field{
+  border-bottom:0;
+  border-radius:2px;
+  background:#fff;
+}
+
+.cta-box .field:focus{background:#fff5f7}
+
+.consent-row{
+  margin:12px 0 10px;
+  padding-top:10px;
+  border-top:1px solid rgba(255,255,255,.45);
+}
+
+.consent-row label{
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  color:#fff;
+  cursor:pointer;
+  font-size:14px;
+  line-height:1.4;
+}
+
+.consent-row input{
+  width:18px;
+  height:18px;
+  flex-shrink:0;
+  margin-top:1px;
+  accent-color:#fff;
+}
+
+.turnstile-wrap{
+  min-height:65px;
+  margin:10px 0;
+}
+
+.turnstile-message{
+  color:#fff;
+  font-size:12px;
+}
+
+.lead-actions{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:10px;
+}
+
+/* ─────────────────────────────────────────
+   PATA
+───────────────────────────────────────── */
+.footer-btns{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:20px;
+}
+
+.footer-btns button{
+  min-height:44px;
+  padding:10px 24px;
+  border:2px solid var(--cmr-red);
+  border-radius:3px;
+  cursor:pointer;
+  font-family:"Montserrat",sans-serif;
+  font-size:16px;
+  font-weight:600;
+}
+
+.btn-print{
+  color:#fff;
+  background:var(--cmr-red);
+}
+
+.btn-reset{
+  color:var(--cmr-red);
+  background:#fff;
+}
+
+/* ─────────────────────────────────────────
+   FINALIZACE A TISK
+───────────────────────────────────────── */
+body.finalized input,
+body.finalized textarea,
+body.finalized select{
+  pointer-events:none;
+  opacity:.7;
+}
+
+body.finalized .btn-calculate,
+body.finalized .btn-lead-submit{
+  display:none;
+}
+
+.print-mirror{display:none}
+
+@media screen and (max-width:480px){
+  body{
+    padding:6px 8px 36px;
+    font-size:15px;
+  }
+
+  .cmr-header{gap:8px}
+  .cmr-logo-wrap{width:105px;height:63px}
+  .cmr-header-title h1{font-size:14px}
+  .cmr-header-title .subtitle{font-size:11px}
+
+  .frow{
+    flex-direction:column;
+    gap:4px;
+  }
+
+  .frow label{
+    min-width:auto;
+    padding-top:0;
+    font-size:13px;
+    white-space:normal;
+  }
+
+  .fw,
+  .fhalf{
+    width:100%;
+    min-width:0;
+    flex:1 1 100%;
+  }
+
+  .chk-group{
+    flex-direction:column;
+    gap:10px;
+  }
+
+  .footer-btns{
+    flex-direction:column;
+    align-items:stretch;
+  }
+
+  .footer-btns button{width:100%}
+
+  .lead-actions{
+    align-items:stretch;
+    flex-direction:column;
+  }
+
+  .btn-lead-submit{width:100%}
+}
+
+@media print{
+  .draft-loaded-banner,
+  .finalized-banner,
+  .draft-toast,
+  .storage-warning,
+  .validation-warning,
+  .footer-btns,
+  .calculation-controls,
+  .lead-actions,
+  .turnstile-wrap,
+  .lead-success,
+  .lead-error,
+  .consent-row{
+    display:none!important;
+  }
+
+  body{
+    max-width:186mm;
+    margin:0;
+    padding:0;
+    background:#fff;
+    font-size:9pt;
+  }
+
+  body.finalized input,
+  body.finalized textarea,
+  body.finalized select{
+    pointer-events:auto;
+    opacity:1;
+  }
+
+  .cmr-header{
+    flex-direction:row!important;
+    margin-bottom:4mm;
+    padding-bottom:3mm;
+  }
+
+  .cmr-logo-wrap{
+    width:45mm!important;
+    height:27mm!important;
+  }
+
+  .cmr-header-title{text-align:right!important}
+  .cmr-header-title h1{font-size:11pt}
+  .cmr-header-title .subtitle{font-size:7pt}
+
+  article{
+    margin-bottom:2mm;
+    page-break-inside:auto!important;
+    break-inside:auto!important;
+  }
+
+  .art-header{
+    margin-bottom:1.5mm;
+    padding:2mm 3mm;
+    page-break-inside:avoid;
+    break-inside:avoid;
+    page-break-after:avoid;
+    break-after:avoid;
+  }
+
+  .art-header h2{font-size:8.5pt}
+  .art-num{font-size:7.5pt}
+
+  .frow{
+    flex-direction:row!important;
+    flex-wrap:wrap!important;
+    margin:2mm 0;
+    page-break-inside:avoid;
+    break-inside:avoid;
+  }
+
+  .frow label{
+    min-width:43mm!important;
+    padding-top:1mm;
+    font-size:8pt!important;
+  }
+
+  .chk-group{
+    flex-direction:row!important;
+    page-break-inside:avoid;
+    break-inside:avoid;
+  }
+
+  .chk-group label{font-size:8pt!important}
+
+  .field,
+  .chk-group{
+    display:none!important;
+  }
+
+  .print-mirror{
+    display:block!important;
+    width:100%;
+    min-height:5mm;
+    padding:1mm 2mm;
+    border-bottom:1px solid #999;
+    color:var(--cmr-black);
+    background:transparent!important;
+    font-size:9pt;
+    line-height:1.4;
+    overflow-wrap:anywhere;
+    white-space:pre-wrap;
+  }
+
+  .print-mirror.empty::before{
+    content:"—";
+    color:#999;
+  }
+
+  .report-empty{display:none}
+
+  .report-card,
+  .info-table,
+  .warning-box,
+  .success-box,
+  #leadHook,
+  .cta-box{
+    page-break-inside:avoid;
+    break-inside:avoid;
+  }
+
+  .report-card{
+    margin-bottom:3mm;
+    padding:3mm;
+  }
+
+  .info-table{font-size:8pt}
+  .info-table th,
+  .info-table td{padding:1.5mm 2mm}
+
+  #leadHook{
+    display:block!important;
+    margin-top:4mm;
+  }
+}
 </style>
 </head>
+
 <body>
+<form id="cmrForm" novalidate>
 
-<header>
-  <img src="logo CMR.jpg" alt="Českomoravská realitní, a.s." onerror="this.onerror=null;this.src='https://www.cmr.cz/poskireal/poskireal-v26.2/0/frontend/CID/cmr/easy-v4/images/logo.png'">
-  <span>Českomoravská realitní, a.s.<br>od roku 2004</span>
-</header>
+  <div class="storage-warning" id="storageWarning">⚠️ localStorage není dostupné. Koncept ani neodeslaný lead nelze lokálně uchovat.</div>
 
-<h1>Budete z prodeje nemovitosti platit daň?</h1>
-<p class="lead">Odpovězte na tři otázky. Nemusíte znát žádné ceny ani se nikam registrovat.</p>
-
-<section class="card" id="calc" aria-label="Test daně z prodeje">
-  <div class="q" role="group" aria-labelledby="q1">
-    <label class="l" id="q1" for="year" style="font:600 16px/1.35 Montserrat,sans-serif">1. V kterém roce jste nemovitost získali?
-      <small style="font:400 13.5px Roboto,sans-serif;color:var(--g)">Rok koupě, daru nebo rok, kdy skončilo dědické řízení.</small></label>
-    <input id="year" class="field" type="number" inputmode="numeric" min="1950" max="2026" placeholder="Např. 2015" style="max-width:180px">
+  <div class="draft-loaded-banner" id="draftLoadedBanner">
+    <span class="banner-text" id="bannerText">📋 Načten koncept</span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button type="button" id="restoreDraftBannerBtn">Obnovit rozpracované</button>
+      <button type="button" id="discardDraftBtn">Zahodit</button>
+    </div>
   </div>
-  <fieldset class="q">
-    <legend>2. Bydleli jste v ní sami naposledy alespoň 2 roky před prodejem?</legend>
-    <div class="pills">
-      <label class="pill"><input type="radio" name="res" value="ano"><span>Ano</span></label>
-      <label class="pill"><input type="radio" name="res" value="ne"><span>Ne</span></label>
-    </div>
-  </fieldset>
-  <fieldset class="q">
-    <legend>3. Použijete peníze z prodeje na vlastní bydlení?<small>Například na koupi jiného bytu nebo domu do 1 roku.</small></legend>
-    <div class="pills">
-      <label class="pill"><input type="radio" name="hou" value="ano"><span>Ano</span></label>
-      <label class="pill"><input type="radio" name="hou" value="ne"><span>Ne</span></label>
-      <label class="pill"><input type="radio" name="hou" value="nevim"><span>Nevím</span></label>
-    </div>
-  </fieldset>
-  <button type="button" class="btn" id="btnCalc">Zjistit výsledek</button>
-  <div class="err" id="calcErr" role="alert"></div>
-</section>
 
-<section id="result" aria-live="polite">
-  <div class="verdict" id="verdict"></div>
-  <div class="est" id="est" style="display:none">
-    <strong>Chcete odhad částky?</strong> <span style="color:var(--g)">(nepovinné)</span>
-    <div class="two" style="margin-top:8px">
-      <div><label class="l" for="sale">Prodejní cena (Kč)</label><input id="sale" class="field" type="number" inputmode="numeric" min="0"></div>
-      <div><label class="l" for="buy">Pořizovací cena (Kč)</label><input id="buy" class="field" type="number" inputmode="numeric" min="0"></div>
-    </div>
-    <button type="button" class="btn sec" id="btnEst" style="margin-top:10px">Spočítat orientačně</button>
-    <div id="estOut"></div>
+  <div class="finalized-banner" id="finalizedBanner">🔒 Formulář finalizován.</div>
+
+  <div class="validation-warning" id="validationWarning">
+    <strong>⚠️ Zkontrolujte:</strong>
+    <ul id="validationList"></ul>
   </div>
-  <ul class="may">
-    <li>Doložené náklady na rekonstrukci mohou základ daně snížit.</li>
-    <li>Při dědictví po rodiči, prarodiči nebo dítěti se může počítat i doba vlastnictví zůstavitele.</li>
-    <li>Prodej mohou zdržet zástavy, věcná břemena, spoluvlastníci nebo společné jmění manželů.</li>
-  </ul>
-</section>
 
-<section id="formBox" class="card" aria-label="Předprodejní kontrola">
-  <h2>Nechte si prodej zkontrolovat zdarma</h2>
-  <p style="margin:0 0 12px;color:var(--g)">Specialista ČMR se podívá na váš list vlastnictví a řekne vám, co může prodej zablokovat, jestli budete platit daň a jaké doklady potřebujete.</p>
-  <ul class="trust">
-    <li>Pojištění min. 1 750 000 Kč</li>
-    <li>Peníze v advokátní úschově</li>
-    <li>22 let na trhu</li>
-  </ul>
-  <!-- Sem vložte fotku a jméno konkrétního specialisty (výrazně zvyšuje důvěru). -->
-  <p class="calm"><strong>Zavoláme vám jednou, bez prodejního tlaku.</strong> Zavolá specialista pro vaši lokalitu, obvykle do 24 hodin v pracovní dny.</p>
+  <div class="draft-toast" id="draftToast"></div>
 
-  <div class="row"><label class="l" for="cName">Jméno a příjmení</label><input id="cName" class="field" type="text" autocomplete="name"></div>
-  <div class="row"><label class="l" for="cPhone">Telefon</label><input id="cPhone" class="field" type="tel" inputmode="tel" autocomplete="tel" placeholder="+420 …"></div>
-  <div class="row"><label class="l" for="cTime">Kdy se vám hodí hovor?</label>
-    <select id="cTime" class="field"><option value="kdykoliv">Kdykoliv</option><option value="dopoledne">Dopoledne</option><option value="odpoledne">Odpoledne</option><option value="vecer">Večer</option></select></div>
-  <div class="row"><label class="l" for="cRegion">Obec nebo městská část <span style="color:var(--g);font-weight:400">(nepovinné)</span></label><input id="cRegion" class="field" type="text" autocomplete="address-level2"></div>
-  <div class="row"><label class="l" for="cEmail">E-mail <span style="color:var(--g);font-weight:400">(nepovinné)</span></label><input id="cEmail" class="field" type="email" autocomplete="email"></div>
-  <div class="hp" aria-hidden="true"><input id="cWeb" type="text" tabindex="-1" autocomplete="off"></div>
+  <header class="cmr-header">
+    <div class="cmr-logo-wrap">
+      <img src="data:image/jpeg;base64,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" alt="Českomoravská realitní, a.s.">
+    </div>
 
-  <label class="consent"><input id="cConsent" type="checkbox"><span>Souhlasím, že mě specialista Českomoravské realitní, a.s. kontaktuje ohledně kontroly prodeje. <a href="https://www.cmr.cz/informace-o-zpracovani-osobnich-udaju/" target="_blank" rel="noopener">Zásady zpracování údajů</a></span></label>
-  <div id="ts"></div>
-  <div class="err" id="formErr" role="alert"></div>
-  <button type="button" class="btn" id="btnSend" style="margin-top:10px">Objednat zdarma kontrolu</button>
-</section>
+    <div class="cmr-header-title">
+      <h1>DAŇOVÁ KALKULAČKA ČISTÉHO VÝNOSU</h1>
+      <div class="subtitle">Orientační právní a daňový audit prodeje nemovitosti</div>
+      <div class="document-id">CMR / TAX-REALTY / v1.2</div>
+    </div>
+  </header>
 
-<section id="thanks" class="card" role="status">
-  <h2 style="font:700 20px Montserrat,sans-serif;margin:0 0 8px;color:var(--ok)">Děkujeme, žádost je odeslaná</h2>
-  <p>Specialista ČMR vám zavolá. Mezitím si připravte tyto doklady:</p>
-  <ul>
-    <li>doklad o nabytí (kupní nebo darovací smlouva, usnesení o dědictví)</li>
-    <li>aktuální výpis z katastru nemovitostí (list vlastnictví)</li>
-    <li>průkaz energetické náročnosti budovy (PENB), pokud ho máte</li>
-    <li>faktury za rekonstrukce, pokud je máte</li>
-  </ul>
-</section>
+  <article>
+    <div class="art-header">
+      <span class="art-num">Krok 1</span>
+      <h2>Vlastník a základní parametry nemovitosti</h2>
+    </div>
 
-<footer>
-  <p><strong>Českomoravská realitní, a.s.</strong> | IČO: 27127966 | Hlavní 1151/4, 141 00 Praha 4</p>
-  <p><a href="mailto:info@cmr.cz">info@cmr.cz</a> | <a href="https://www.cmr.cz/informace-o-zpracovani-osobnich-udaju/">Ochrana osobních údajů</a></p>
-  <p>Výsledek testu je orientační a nenahrazuje daňové ani právní poradenství.</p>
-</footer>
+    <div class="art-body">
+      <div class="frow">
+        <label>Typ vlastníka <span class="required">*</span></label>
+        <div class="fw chk-group">
+          <label><input type="radio" name="ownerType" value="fo"> Fyzická osoba</label>
+          <label><input type="radio" name="ownerType" value="po"> Právnická osoba</label>
+        </div>
+      </div>
 
-<div class="cb" id="cb" role="dialog" aria-label="Cookies">
-  <span>Používáme cookies pro měření reklamy. Souhlasíte?</span>
-  <button type="button" class="y" id="cbY">Souhlasím</button><button type="button" id="cbN">Odmítnout</button>
-</div>
+      <div class="entity-box" id="foEntityInfo" hidden>
+        <strong>Fyzická osoba:</strong> Kalkulačka dále vyhodnotí bydliště, časový test vlastnictví, dědictví v přímé linii a případné použití prostředků na vlastní bytovou potřebu.
+      </div>
+
+      <div class="entity-box" id="poEntityInfo" hidden>
+        <strong>Právnická osoba:</strong> Časový test vlastnictví, dvouleté bydliště a osvobození při řešení vlastní bytové potřeby se neuplatní. Příjem z prodeje se standardně posuzuje v režimu daně z příjmů právnických osob.
+      </div>
+
+      <div class="frow">
+        <label for="propertyType">Typ nemovitosti <span class="required">*</span></label>
+        <div class="fw">
+          <select id="propertyType" name="propertyType" class="field">
+            <option value="">Vyberte typ nemovitosti</option>
+            <option value="Byt">Byt</option>
+            <option value="Rodinný dům">Rodinný dům</option>
+            <option value="Pozemek">Pozemek</option>
+            <option value="Komerční objekt">Komerční objekt</option>
+            <option value="Jiná nemovitost">Jiná nemovitost</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="frow">
+        <label for="region">Lokalita <span class="required">*</span></label>
+        <div class="fw">
+          <select id="region" name="region" class="field">
+            <option value="">Vyberte lokalitu</option>
+            <option value="Praha">Praha</option>
+            <option value="Středočeský kraj">Středočeský kraj</option>
+            <option value="Jiný region">Jiný region</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="frow">
+        <label for="disposition">Dispozice / specifikace</label>
+        <div class="fw">
+          <textarea id="disposition" name="disposition" class="field" rows="1" placeholder="Např. 3+kk, samostatně stojící dům, stavební parcela…"></textarea>
+        </div>
+      </div>
+
+      <div class="frow">
+        <label for="area">Přibližná užitná plocha</label>
+        <div class="fhalf">
+          <input id="area" name="area" type="number" min="0" step="0.1" inputmode="decimal" class="field" placeholder="m²">
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article>
+    <div class="art-header">
+      <span class="art-num">Krok 2</span>
+      <h2>Finanční představa a náklady</h2>
+    </div>
+
+    <div class="art-body">
+      <div class="frow">
+        <label for="salePrice">Předpokládaná prodejní cena <span class="required">*</span></label>
+        <div class="fw">
+          <input id="salePrice" name="salePrice" type="number" min="0" step="1" inputmode="numeric" class="field money-input" placeholder="Kč">
+          <div class="help-text">Jde o orientační částku. CMR vám může bezplatně připravit tržní odhad.</div>
+        </div>
+      </div>
+
+      <div class="frow">
+        <label for="purchasePrice">Nabývací / pořizovací cena <span class="required">*</span></label>
+        <div class="fw">
+          <input id="purchasePrice" name="purchasePrice" type="number" min="0" step="1" inputmode="numeric" class="field money-input" placeholder="Kč">
+          <div class="help-text">U dědictví se obvykle vychází z relevantní hodnoty doložené v dědickém řízení; konkrétní případ je vhodné ověřit.</div>
+        </div>
+      </div>
+
+      <div class="frow">
+        <label for="renovationCosts">Prokazatelné rekonstrukce a zhodnocení</label>
+        <div class="fw">
+          <input id="renovationCosts" name="renovationCosts" type="number" min="0" step="1" value="0" inputmode="numeric" class="field money-input" placeholder="Kč">
+        </div>
+      </div>
+
+      <div class="frow">
+        <label for="sellingCosts">Náklady na prodej, právní servis a provizi</label>
+        <div class="fw">
+          <input id="sellingCosts" name="sellingCosts" type="number" min="0" step="1" value="0" inputmode="numeric" class="field money-input" placeholder="Kč">
+        </div>
+      </div>
+
+      <div class="warning-box" id="costWarningFO">
+        Uplatnit lze pouze náklady věcně související s prodejem, které dokážete doložit. Kalkulačka nenahrazuje individuální daňové posouzení.
+      </div>
+
+      <div class="warning-box" id="costWarningPO" hidden>
+        U právnické osoby se daňový základ odvíjí od účetního a daňového zachycení transakce. Tento orientační model nenahrazuje kontrolu účetnictví, daňových odpisů ani daňových úprav.
+      </div>
+    </div>
+  </article>
+
+  <article id="foAcquisitionSection" hidden>
+    <div class="art-header">
+      <span class="art-num">Krok 3</span>
+      <h2>Nabytí nemovitosti – pouze fyzická osoba</h2>
+    </div>
+
+    <div class="art-body">
+      <div class="frow">
+        <label for="acquisitionDate">Datum nabytí <span class="required">*</span></label>
+        <div class="fw">
+          <input id="acquisitionDate" name="acquisitionDate" type="date" class="field">
+          <div class="help-text">Rozhoduje den nabytí vlastnického práva. U nestandardních případů ověřte listiny a zápis v katastru nemovitostí.</div>
+        </div>
+      </div>
+
+      <div class="frow">
+        <label>Jak byla nemovitost získána? <span class="required">*</span></label>
+        <div class="fw chk-group">
+          <label><input type="radio" name="acquisitionMethod" value="Koupě"> Koupě</label>
+          <label><input type="radio" name="acquisitionMethod" value="Dědictví v přímé linii"> Dědictví v přímé linii</label>
+          <label><input type="radio" name="acquisitionMethod" value="Dědictví mimo přímou linii"> Dědictví mimo přímou linii</label>
+          <label><input type="radio" name="acquisitionMethod" value="Darování"> Darování</label>
+          <label><input type="radio" name="acquisitionMethod" value="Privatizace"> Privatizace</label>
+        </div>
+      </div>
+
+      <div class="frow" id="decedentDateRow" hidden>
+        <label for="decedentAcquisitionDate">Datum nabytí zůstavitelem</label>
+        <div class="fw">
+          <input id="decedentAcquisitionDate" name="decedentAcquisitionDate" type="date" class="field">
+          <div class="help-text">U dědictví v přímé linii se pro posouzení časového testu započítává také doba vlastnictví zůstavitele.</div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article id="foResidenceSection" hidden>
+    <div class="art-header">
+      <span class="art-num">Krok 4</span>
+      <h2>Užívání nemovitosti a bytová potřeba – pouze fyzická osoba</h2>
+    </div>
+
+    <div class="art-body">
+      <div class="frow">
+        <label>Bydlel/a jste v nemovitosti alespoň 2 roky bezprostředně před prodejem? <span class="required">*</span></label>
+        <div class="fw chk-group">
+          <label><input type="radio" name="livedTwoYears" value="ano"> Ano</label>
+          <label><input type="radio" name="livedTwoYears" value="ne"> Ne</label>
+        </div>
+      </div>
+
+      <div class="frow">
+        <label>Plánujete získané prostředky použít na vlastní bytovou potřebu?</label>
+        <div class="fw chk-group">
+          <label><input type="radio" name="housingNeed" value="ano"> Ano</label>
+          <label><input type="radio" name="housingNeed" value="ne"> Ne</label>
+          <label><input type="radio" name="housingNeed" value="nejsem_si_jist"> Nejsem si jist/a</label>
+        </div>
+      </div>
+
+      <div class="frow">
+        <label for="plannedSaleDate">Předpokládané datum prodeje</label>
+        <div class="fw">
+          <input id="plannedSaleDate" name="plannedSaleDate" type="date" class="field">
+        </div>
+      </div>
+
+      <div class="info-box">
+        Pokud fyzická osoba uplatňuje osvobození z důvodu použití peněz na vlastní bytovou potřebu, musí splnit zákonné podmínky použití prostředků a také včas oznámit jejich získání správci daně.
+      </div>
+    </div>
+  </article>
+
+  <article>
+    <div class="art-header">
+      <span class="art-num">Krok 5</span>
+      <h2>Daňové nastavení kalkulace</h2>
+    </div>
+
+    <div class="art-body">
+      <div id="foTaxSettings" hidden>
+        <div class="entity-box">
+          <strong>Daňové nastavení pro fyzickou osobu:</strong> Kalkulačka vychází ze sazby 15 %; část celkového základu daně nad zákonný limit může podléhat sazbě 23 %.
+        </div>
+
+        <div class="frow">
+          <label for="higherRateThreshold">Limit pro vyšší sazbu 23 %</label>
+          <div class="fw">
+            <input id="higherRateThreshold" name="higherRateThreshold" type="number" min="0" step="1" inputmode="numeric" class="field money-input" placeholder="Kč – limit platný pro rok prodeje">
+            <div class="help-text">Toto pole vyplňuje pouze fyzická osoba. Limit se může měnit podle roku prodeje.</div>
+          </div>
+        </div>
+
+        <div class="frow">
+          <label for="otherTaxBase">Jiný zdanitelný základ fyzické osoby ve stejném roce</label>
+          <div class="fw">
+            <input id="otherTaxBase" name="otherTaxBase" type="number" min="0" step="1" value="0" inputmode="numeric" class="field money-input" placeholder="Kč">
+            <div class="help-text">Volitelné. Pomáhá zpřesnit, zda část zisku z prodeje může spadat do sazby 23 %.</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="poTaxSettings" hidden>
+        <div class="entity-box">
+          <strong>Daňové nastavení pro právnickou osobu:</strong> Na právnickou osobu se nevztahuje časový test vlastnictví ani sazby 15 % / 23 % určené pro fyzické osoby.
+        </div>
+
+        <div class="frow">
+          <label for="corporateTaxRate">Orientační sazba daně z příjmů právnických osob</label>
+          <div class="fw">
+            <input id="corporateTaxRate" name="corporateTaxRate" type="text" class="field" value="21 %" readonly>
+            <div class="help-text">Použije se orientační standardní sazba pro právnickou osobu. U specifických subjektů nebo situací může být daňové posouzení odlišné.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="calculation-controls">
+        <button type="button" class="btn-calculate" id="calculateBtn">Přepočítat report</button>
+      </div>
+    </div>
+  </article>
+
+  <article id="reportSection">
+    <div class="art-header">
+      <span class="art-num">Výstup</span>
+      <h2>Orientační daňový a právní report</h2>
+    </div>
+
+    <div class="art-body">
+      <div id="report" class="report-empty">
+        Nejprve vyberte typ vlastníka, vyplňte údaje a zvolte „Přepočítat report“.
+      </div>
+    </div>
+  </article>
+
+  <article id="leadSection">
+    <div class="art-header">
+      <span class="art-num">Kontakt</span>
+      <h2>Nezávazná konzultace a ověření specialistou CMR</h2>
+    </div>
+
+    <div class="art-body">
+
+      <!-- NOVÝ HOOK: zobrazí se až po platném výpočtu -->
+      <section id="leadHook" aria-live="polite">
+        <h3>Váš orientační výpočet je hotový.</h3>
+        <p>Toto číslo je orientační a vychází z obecných daňových pravidel. Reálná situace může mít výjimky, které se do jednoduchého vzorce nevejdou — a právě tam se nejčastěji ztrácí peníze.</p>
+
+        <div class="hook-emphasis"><strong>Nechte si výpočet ověřit specialistou ČMR.</strong>
+
+Do 24 hodin vám zavolá konzultant, potvrdí přesnost propočtu a připraví komplexní analýzu prodeje včetně tržního odhadu vaší nemovitosti — zcela zdarma a nezávazně.</div>
+      </section>
+
+      <div class="cta-box">
+        <h3>Komplexní analýza prodeje včetně tržního odhadu zdarma</h3>
+        <p>Nesprávné ocenění, přehlédnuté právní vady nebo chybějící dokumenty mohou zhatit prodej, snížit cenu nebo vás vystavit budoucím sporům. V Českomoravské realitní vám rádi připravíme komplexní daňové a právní posouzení včetně tržního odhadu vaší nemovitosti zcela zdarma a nezávazně.</p>
+
+        <div class="lead-success" id="leadSuccess" role="status"></div>
+        <div class="lead-error" id="leadError" role="alert"></div>
+
+        <div class="frow">
+          <label for="clientName">Jméno <span class="required">*</span></label>
+          <div class="fw">
+            <input id="clientName" name="clientName" type="text" class="field" placeholder="Jméno a příjmení" autocomplete="name">
+          </div>
+        </div>
+
+        <div class="frow">
+          <label for="clientPhone">Telefon <span class="required">*</span></label>
+          <div class="fw">
+            <input id="clientPhone" name="clientPhone" type="tel" class="field" placeholder="+420 …" autocomplete="tel">
+          </div>
+        </div>
+
+        <div class="frow">
+          <label for="clientEmail">E-mail <span class="required">*</span></label>
+          <div class="fw">
+            <input id="clientEmail" name="clientEmail" type="email" class="field" placeholder="vas@email.cz" autocomplete="email">
+          </div>
+        </div>
+
+        <!-- NOVÝ POVINNÝ SOUHLAS -->
+        <div class="consent-row">
+          <label for="contactConsent">
+            <input id="contactConsent" name="contactConsent" type="checkbox" value="TRUE">
+            <span>Souhlasím, že mě může kontaktovat konzultant Českomoravské realitní, a.s. ohledně mého orientačního výpočtu a nabídky tržního odhadu.</span>
+          </label>
+        </div>
+
+        <div class="turnstile-wrap">
+          <div id="turnstileWidget"></div>
+          <div class="turnstile-message" id="turnstileMessage">Bezpečnostní ověření se načítá…</div>
+        </div>
+
+        <div class="lead-actions">
+          <button type="button" class="btn-lead-submit" id="leadSubmitBtn" disabled>
+            Odeslat výpočet ke konzultaci
+          </button>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <div class="footer-btns">
+    <button type="button" class="btn-print" id="printBtn">🖨 Tisk / PDF</button>
+    <button type="button" class="btn-reset" id="resetBtn">🗑 Vymazat formulář</button>
+  </div>
+</form>
 
 <script>
 "use strict";
-/* ===== KONFIGURACE ===== */
-var CFG={
-  api:"https://cmr-tax-lead-endpoint.ceskomoravskarealitni.workers.dev",
-  turnstileKey:"0x4AAAAAAET_RRVNHiBUsHdS",
-  adsLeadLabel:"",   /* Google Ads: štítek konverze, např. "AbC1dEfG..." (AW-1038434503/ štítek) */
-  sklikId:"",        /* Sklik: ID konverze z Sklik > Nástroje > Konverze */
-  source:"Predprodejni_kontrola_V3"
-};
-var $=function(s){return document.querySelector(s)};
-var consent=null,started=false,verdictKey="",tsToken="",tsDone=false,sent=false;
 
-/* ===== SOUHLAS A MĚŘENÍ ===== */
-try{consent=localStorage.getItem("cmr_consent")}catch(e){}
-function applyConsent(v){
-  consent=v;try{localStorage.setItem("cmr_consent",v)}catch(e){}
-  if(v==="granted"){
-    gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});
-    fbq('consent','grant');
-  }
-  $("#cb").classList.remove("on");
-}
-if(consent==="granted")applyConsent("granted");else if(!consent)$("#cb").classList.add("on");
-$("#cbY").onclick=function(){applyConsent("granted")};
-$("#cbN").onclick=function(){applyConsent("denied")};
+/* ============================================================
+   KONFIGURACE NASAZENÍ – DOPLŇTE PŘED PUBLIKOVÁNÍM
+   ============================================================ */
+const TURNSTILE_SITE_KEY = "0x4AAAAAAET_RRVNHiBUsHdS";
+const LEAD_API_URL = "https://cmr-tax-lead-endpoint.ceskomoravskarealitni.workers.dev";
+const STORAGE_KEY = "cmr_tax_calculator_draft_v12";
+const PENDING_LEAD_KEY = "cmr_tax_calculator_pending_lead_v12";
+const STORAGE_VERSION = "1.2";
 
-function ev(name,p){
-  try{gtag('event',name,p||{})}catch(e){}
-  try{fbq('trackCustom',name,p||{})}catch(e){}
-}
-function utm(){
-  var q=new URLSearchParams(location.search),o={};
-  ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","gclid"].forEach(function(k){o[k]=q.get(k)||""});
-  var c=document.cookie,m;
-  o.fbp=(m=c.match(/(?:^|; )_fbp=([^;]+)/))?m[1]:"";
-  o.fbc=(m=c.match(/(?:^|; )_fbc=([^;]+)/))?m[1]:"";
-  return o;
-}
-function fmt(n){return new Intl.NumberFormat("cs-CZ",{style:"currency",currency:"CZK",maximumFractionDigits:0}).format(Math.round(n||0))}
-function show(el,on){el.classList[on?"add":"remove"]("on")}
+/* ============================================================ */
 
-/* ===== TEST DANĚ ===== */
-["#year","input[name=res]","input[name=hou]"].forEach(function(s){
-  document.querySelectorAll(s).forEach(function(el){
-    el.addEventListener("input",function(){if(!started){started=true;ev("KalkulackaStart")}});
-    el.addEventListener("change",function(){if(!started){started=true;ev("KalkulackaStart")}});
-  });
-});
+let storageAvailable = true;
+let isFinalized = false;
+let isDeserializing = false;
+let autoSaveTimer = null;
+let turnstileToken = "";
+let turnstileWidgetId = null;
+let calculation = null;
 
-function judge(y,res,hou){
-  var now=new Date().getFullYear(),need=y>=2021?10:5,own=now-y;
-  if(res==="ano")return{k:"ok",t:"Pravděpodobně daň platit nebudete",d:"Splňujete podmínku bydlení v nemovitosti alespoň 2 roky před prodejem. Ověří se u konkrétních dokladů (trvalé bydliště, energie)."};
-  if(own>need)return{k:"ok",t:"Pravděpodobně daň platit nebudete",d:"Nemovitost vlastníte déle než "+need+" let, což je lhůta pro osvobození od daně."};
-  if(own===need)return{k:"warn",t:"Jste na hraně, záleží na přesném dni",d:"Lhůta pro osvobození je "+need+" let. O osvobození rozhodne přesné datum vkladu do katastru. Prodej se vyplatí načasovat."};
-  if(hou==="ano")return{k:"ok",t:"Daň můžete pravděpodobně ušetřit",d:"Osvobození platí, pokud peníze včas použijete na vlastní bydlení. Je potřeba splnit podmínky a správně je doložit."};
-  if(hou==="nevim")return{k:"warn",t:"Daň zatím nelze vyloučit",d:"Lhůta "+need+" let ještě neuplynula. Daň by šlo ušetřit, pokud peníze použijete na vlastní bydlení. Podmínky vám vysvětlíme."};
-  return{k:"bad",t:"Daň z prodeje se vás pravděpodobně týká",d:"Zdaňuje se zisk (prodejní cena minus pořizovací cena a doložené náklady), ne celá cena. Sazba je 15 %. Zisk lze často snížit správně doloženými náklady."};
-}
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
-$("#btnCalc").onclick=function(){
-  var y=parseInt($("#year").value,10),res=(document.querySelector("input[name=res]:checked")||{}).value,hou=(document.querySelector("input[name=hou]:checked")||{}).value,er=$("#calcErr");
-  var max=new Date().getFullYear();
-  if(!y||y<1950||y>max||!res||!hou){
-    er.textContent="Vyplňte rok (např. 2015) a odpovězte na obě otázky.";show(er,true);return;
-  }
-  show(er,false);
-  var j=judge(y,res,hou);verdictKey=j.k;
-  $("#verdict").className="verdict "+j.k;
-  $("#verdict").innerHTML="<h2></h2><p></p>";
-  $("#verdict h2").textContent=j.t;$("#verdict p").textContent=j.d;
-  $("#est").style.display=j.k==="ok"?"none":"block";
-  window._ans={year:y,res:res,hou:hou,verdict:j.k};
-  show($("#result"),true);show($("#formBox"),true);
-  ev("KalkulackaDokoncena",{verdict:j.k});
-  initTurnstile();watchForm();
-  $("#result").scrollIntoView({behavior:"smooth",block:"start"});
-};
-
-$("#btnEst").onclick=function(){
-  var s=parseFloat($("#sale").value)||0,b=parseFloat($("#buy").value)||0;
-  if(!s||!b){$("#estOut").textContent="Vyplňte obě ceny.";return}
-  var tax=Math.max(0,s-b)*0.15;
-  $("#estOut").textContent="Orientačně až "+fmt(tax)+" před odečtením doložených nákladů.";
-};
-
-/* ===== FORMULÁŘ ===== */
-function watchForm(){
-  if(watchForm.done||!("IntersectionObserver" in window))return;watchForm.done=true;
-  var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){ev("FormularZobrazen");io.disconnect()}},{threshold:.3});
-  io.observe($("#formBox"));
-}
-function initTurnstile(){
-  if(initTurnstile.done)return;initTurnstile.done=true;
+function testStorage(){
   try{
-    if(!window.turnstile)return;
-    window.turnstile.render("#ts",{sitekey:CFG.turnstileKey,appearance:"interaction-only",theme:"light",language:"cs",
-      callback:function(t){tsToken=t},"error-callback":function(){tsToken=""}});
-  }catch(e){}
+    const key = "__cmr_storage_test__";
+    localStorage.setItem(key, "1");
+    localStorage.removeItem(key);
+    return true;
+  }catch(error){
+    return false;
+  }
 }
-function formErr(m){var e=$("#formErr");e.textContent=m;show(e,true)}
 
-$("#btnSend").onclick=function(){
-  if(sent)return;
-  var name=$("#cName").value.trim(),phone=$("#cPhone").value.trim(),email=$("#cEmail").value.trim();
-  if(name.length<2)return formErr("Napište své jméno.");
-  if(phone.replace(/\D/g,"").length<9)return formErr("Zadejte telefon, na kterém vás zastihneme.");
-  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return formErr("E-mail vypadá neúplně. Opravte ho, nebo pole nechte prázdné.");
-  if(!$("#cConsent").checked)return formErr("Pro zavolání je potřeba souhlas se zpracováním údajů.");
-  show($("#formErr"),false);
+function escapeHTML(value){
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
 
-  var btn=$("#btnSend"),eventId="lead_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
-  if($("#cWeb").value){finish(eventId,true);return}   /* honeypot */
-  btn.disabled=true;btn.textContent="Odesílám…";
+function numberValue(selector){
+  const value = Number($(selector).value);
+  return Number.isFinite(value) && value > 0 ? value : 0;
+}
 
-  var a=window._ans||{},u=utm();
-  var payload={
-    source:CFG.source,eventId:eventId,
-    name:name,phone:phone,email:email,callTime:$("#cTime").value,region:$("#cRegion").value.trim(),
-    acquisitionYear:a.year||"",residenceTest:a.res||"",housingNeed:a.hou||"",verdict:a.verdict||"",
-    consentContact:true,pageUrl:location.href.split("#")[0],
-    utm_source:u.utm_source,utm_medium:u.utm_medium,utm_campaign:u.utm_campaign,utm_content:u.utm_content,utm_term:u.utm_term,
-    fbclid:u.fbclid,gclid:u.gclid,fbp:u.fbp,fbc:u.fbc,
-    turnstileToken:tsToken   /* prázdný token neblokuje odeslání; ověřte na serveru a lead jen označte */
+function formatCurrency(value){
+  return new Intl.NumberFormat("cs-CZ",{
+    style:"currency",
+    currency:"CZK",
+    maximumFractionDigits:0
+  }).format(Math.round(value || 0));
+}
+
+function formatDate(value){
+  if(!value) return "—";
+  const [year, month, day] = String(value).split("-");
+  return year && month && day ? `${day}.${month}.${year}` : value;
+}
+
+function formatDateTime(value){
+  try{
+    return new Intl.DateTimeFormat("cs-CZ",{
+      dateStyle:"short",
+      timeStyle:"short"
+    }).format(new Date(value));
+  }catch(error){
+    return "";
+  }
+}
+
+function getRadioValue(name){
+  return $(`input[name="${CSS.escape(name)}"]:checked`)?.value || "";
+}
+
+function setStatus(status, text){
+  const dot = $("#statusDot");
+  const label = $("#statusText");
+  if(dot){
+    dot.className = "status-dot";
+    if(status) dot.classList.add(status);
+  }
+  if(label) label.textContent = text || "Nový formulář";
+}
+
+function showToast(message, type = "", duration = 3000){
+  const toast = $("#draftToast");
+  toast.textContent = message;
+  toast.className = "draft-toast";
+  if(type === "error") toast.classList.add("error");
+  if(type === "info") toast.classList.add("info");
+
+  requestAnimationFrame(() => toast.classList.add("show"));
+  clearTimeout(showToast.timer);
+
+  showToast.timer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, duration);
+}
+
+function autoGrow(textarea){
+  textarea.style.height = "auto";
+  textarea.style.height = `${Math.max(35, textarea.scrollHeight)}px`;
+}
+
+function initializeAutoGrow(root = document){
+  $$("textarea.field", root).forEach(textarea => {
+    autoGrow(textarea);
+  });
+}
+
+function updateOwnerSections(){
+  const ownerType = getRadioValue("ownerType");
+  const isFO = ownerType === "fo";
+  const isPO = ownerType === "po";
+
+  $("#foEntityInfo").hidden = !isFO;
+  $("#poEntityInfo").hidden = !isPO;
+  $("#foAcquisitionSection").hidden = !isFO;
+  $("#foResidenceSection").hidden = !isFO;
+  $("#foTaxSettings").hidden = !isFO;
+  $("#poTaxSettings").hidden = !isPO;
+  $("#costWarningFO").hidden = !isFO;
+  $("#costWarningPO").hidden = !isPO;
+
+  if(!isFO) $("#decedentDateRow").hidden = true;
+  else updateDecedentDateVisibility();
+
+  updatePrintMirrors();
+}
+
+function updateDecedentDateVisibility(){
+  $("#decedentDateRow").hidden =
+    getRadioValue("acquisitionMethod") !== "Dědictví v přímé linii";
+}
+
+function getAcquisitionStartDate(){
+  const method = getRadioValue("acquisitionMethod");
+  const ownDate = $("#acquisitionDate").value;
+  const decedentDate = $("#decedentAcquisitionDate").value;
+
+  return method === "Dědictví v přímé linii" && decedentDate
+    ? decedentDate
+    : ownDate;
+}
+
+function addYears(dateValue, years){
+  const date = new Date(`${dateValue}T00:00:00`);
+  date.setFullYear(date.getFullYear() + years);
+  return date;
+}
+
+function getSaleDateOrToday(){
+  const saleDate = $("#plannedSaleDate").value;
+  return saleDate ? new Date(`${saleDate}T00:00:00`) : new Date();
+}
+
+function getTimeTestResult(){
+  const acquisitionStart = getAcquisitionStartDate();
+
+  if(!acquisitionStart){
+    return {met:false, years:null, dueDate:null};
+  }
+
+  const start = new Date(`${acquisitionStart}T00:00:00`);
+  const years = start < new Date("2021-01-01T00:00:00") ? 5 : 10;
+  const dueDate = addYears(acquisitionStart, years);
+
+  return {
+    met:getSaleDateOrToday() >= dueDate,
+    years,
+    dueDate
   };
-  var ctrl=window.AbortController?new AbortController():null,to=setTimeout(function(){if(ctrl)ctrl.abort()},15000);
-  fetch(CFG.api,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),signal:ctrl?ctrl.signal:undefined})
-    .then(function(r){clearTimeout(to);if(!r.ok)throw new Error("HTTP "+r.status);finish(eventId,false)})
-    .catch(function(){
-      clearTimeout(to);btn.disabled=false;btn.textContent="Zkusit odeslat znovu";
-      formErr("Odeslání se nepovedlo. Údaje máte vyplněné, stačí kliknout znovu. Pomůže i e-mail na info@cmr.cz.");
-      ev("OdeslaniSelhalo");
-    });
-};
+}
 
-function finish(eventId,fake){
-  sent=true;
-  if(!fake){
-    try{fbq('track','Lead',{content_name:CFG.source},{eventID:eventId})}catch(e){}
-    try{gtag('event','generate_lead',{value:1,currency:'CZK'})}catch(e){}
-    if(CFG.adsLeadLabel){try{gtag('event','conversion',{send_to:'AW-1038434503/'+CFG.adsLeadLabel})}catch(e){}}
-    if(CFG.sklikId&&consent==="granted"){
-      var s=document.createElement("script");s.src="https://c.seznam.cz/js/rc.js";
-      s.onload=function(){try{window.rc.conversionHit({id:CFG.sklikId,value:null,consent:1})}catch(e){}};
-      document.head.appendChild(s);
+function renderEmptyReport(message){
+  calculation = null;
+  $("#report").className = "report-empty";
+  $("#report").textContent = message;
+  $("#leadHook").classList.remove("visible");
+}
+
+function calculateReport(){
+  const ownerType = getRadioValue("ownerType");
+  const salePrice = numberValue("#salePrice");
+  const purchasePrice = numberValue("#purchasePrice");
+  const renovationCosts = numberValue("#renovationCosts");
+  const sellingCosts = numberValue("#sellingCosts");
+
+  if(!ownerType){
+    renderEmptyReport("Nejprve vyberte, zda je vlastníkem fyzická, nebo právnická osoba.");
+    return false;
+  }
+
+  if(!salePrice || !purchasePrice){
+    renderEmptyReport("Pro výpočet doplňte minimálně předpokládanou prodejní cenu a nabývací / pořizovací cenu.");
+    return false;
+  }
+
+  if(ownerType === "fo"){
+    return calculateIndividualReport({
+      salePrice,
+      purchasePrice,
+      renovationCosts,
+      sellingCosts
+    });
+  }
+
+  return calculateCorporateReport({
+    salePrice,
+    purchasePrice,
+    renovationCosts,
+    sellingCosts
+  });
+}
+
+function calculateIndividualReport(data){
+  const acquisitionDate = $("#acquisitionDate").value;
+  const acquisitionMethod = getRadioValue("acquisitionMethod");
+  const livedTwoYears = getRadioValue("livedTwoYears");
+  const housingNeed = getRadioValue("housingNeed");
+
+  if(!acquisitionDate || !acquisitionMethod || !livedTwoYears){
+    renderEmptyReport("U fyzické osoby doplňte datum nabytí, způsob nabytí a odpověď na bydliště v nemovitosti.");
+    return false;
+  }
+
+  const deductibleCosts =
+    data.purchasePrice +
+    data.renovationCosts +
+    data.sellingCosts;
+
+  const taxableProfit = Math.max(0, data.salePrice - deductibleCosts);
+  const timeTest = getTimeTestResult();
+
+  let status = "";
+  let badgeClass = "";
+  let explanation = "";
+  let tax = 0;
+  let taxNote = "";
+  const risks = [];
+
+  if(livedTwoYears === "ano"){
+    status = "OSVOBOZENO OD DANĚ";
+    badgeClass = "status-exempt";
+    explanation = "Podle zadaných údajů jste v nemovitosti bydlel/a alespoň 2 roky bezprostředně před prodejem. Příjem může být při splnění zákonných podmínek osvobozen od daně z příjmů.";
+    taxNote = "Daň v orientačním modelu: 0 Kč.";
+    risks.push("Pro případ kontroly uchovejte podklady prokazující skutečné bydliště. Samotný trvalý pobyt nemusí vždy sám o sobě prokázat faktické bydlení.");
+  }else if(timeTest.met){
+    status = "OSVOBOZENO OD DANĚ";
+    badgeClass = "status-exempt";
+    explanation = `Podle zadaných údajů je splněn časový test vlastnictví ${timeTest.years} let. U dědictví v přímé linii se zohledňuje také zadaná doba vlastnictví zůstavitele.`;
+    taxNote = "Daň v orientačním modelu: 0 Kč.";
+  }else if(housingNeed === "ano"){
+    status = "PODMÍNĚNĚ OSVOBOZENO";
+    badgeClass = "status-conditional";
+    explanation = "Podle zadaných údajů není splněno dvouleté bydliště ani časový test. Osvobození však může být možné při zákonném použití prostředků na obstarání vlastní bytové potřeby a při včasném oznámení správci daně.";
+    taxNote = "Daň v orientačním modelu: 0 Kč, pokud budou splněny všechny zákonné podmínky osvobození.";
+    risks.push("Získání prostředků je nutné včas oznámit správci daně do konce lhůty pro podání daňového přiznání za rok, ve kterém jste prostředky získali.");
+    risks.push("Prostředky musí být použity na vlastní bytovou potřebu ve lhůtě stanovené zákonem. Uchovejte doklady o použití peněz.");
+  }else{
+    status = "PRAVDĚPODOBNĚ ZDANITELNÉ";
+    badgeClass = "status-taxable";
+    explanation = "Podle zadaných údajů není splněno dvouleté bydliště ani časový test a nebylo zvoleno použití prostředků na vlastní bytovou potřebu. Výpočet níže je orientační model daně fyzické osoby.";
+
+    const threshold = numberValue("#higherRateThreshold");
+    const otherTaxBase = numberValue("#otherTaxBase");
+
+    if(threshold > 0){
+      const lowerBandAvailable = Math.max(0, threshold - otherTaxBase);
+      const taxedAt15 = Math.min(taxableProfit, lowerBandAvailable);
+      const taxedAt23 = Math.max(0, taxableProfit - taxedAt15);
+
+      tax = taxedAt15 * 0.15 + taxedAt23 * 0.23;
+      taxNote = `Model pracuje se sazbou 15 % a případně se sazbou 23 % pro část celkového základu daně nad zadaný limit ${formatCurrency(threshold)}.`;
+    }else{
+      tax = taxableProfit * 0.15;
+      taxNote = "Limit pro vyšší sazbu 23 % nebyl vyplněn. Kalkulačka proto používá pouze orientační sazbu 15 %; skutečná daň může být vyšší.";
     }
   }
-  show($("#formBox"),false);show($("#thanks"),true);
-  $("#thanks").scrollIntoView({behavior:"smooth",block:"start"});
+
+  if(data.salePrice > 5000000 && status !== "PRAVDĚPODOBNĚ ZDANITELNÉ"){
+    risks.push("Osvobozený příjem přesahuje 5 000 000 Kč: ověřte oznamovací povinnost vůči finančnímu úřadu podle § 38v zákona o daních z příjmů.");
+  }
+
+  if(acquisitionMethod === "Dědictví v přímé linii" && !$("#decedentAcquisitionDate").value){
+    risks.push("U dědictví v přímé linii může být pro časový test rozhodná i doba vlastnictví zůstavitele. Pro přesnější výsledek doplňte datum jeho nabytí.");
+  }
+
+  risks.push("Před podpisem kupní smlouvy doporučujeme právní prověrku listu vlastnictví, zástavních práv, věcných břemen, nájemních vztahů a dalších právních závad.");
+  risks.push("Prodávající může podle konkrétní situace odpovídat za vady prodávané nemovitosti; rozsah odpovědnosti je vhodné řešit ve smluvní dokumentaci.");
+
+  const cleanProceeds = data.salePrice - data.sellingCosts - tax;
+
+  calculation = {
+    ownerType:"Fyzická osoba",
+    taxableProfit,
+    tax,
+    cleanProceeds,
+    status
+  };
+
+  const dueText = timeTest.dueDate
+    ? `<div class="help-text">Orientační datum splnění časového testu: <strong>${formatDate(timeTest.dueDate.toISOString().slice(0,10))}</strong>.</div>`
+    : "";
+
+  $("#report").className = "";
+  $("#report").innerHTML = `
+    <section class="report-card">
+      <h3>1. Status osvobození od daně – fyzická osoba</h3>
+      <span class="status-badge ${badgeClass}">${escapeHTML(status)}</span>
+      <div>${escapeHTML(explanation)}</div>
+      ${dueText}
+    </section>
+
+    <section class="report-card">
+      <h3>2. Kalkulace čistého výnosu</h3>
+      <table class="info-table">
+        <tbody>
+          <tr><th>Hrubá předpokládaná prodejní cena</th><td>${formatCurrency(data.salePrice)}</td></tr>
+          <tr><th>Nabývací / pořizovací cena</th><td>${formatCurrency(data.purchasePrice)}</td></tr>
+          <tr><th>Rekonstrukce a technické zhodnocení</th><td>${formatCurrency(data.renovationCosts)}</td></tr>
+          <tr><th>Náklady na prodej, právní servis a provizi</th><td>${formatCurrency(data.sellingCosts)}</td></tr>
+          <tr><th>Orientační základ pro výpočet daně</th><td>${formatCurrency(taxableProfit)}</td></tr>
+          <tr><th>Předpokládaná daň z příjmů fyzické osoby</th><td>${formatCurrency(tax)}</td></tr>
+          <tr class="important"><th>Orientační čistý výnos po nákladech a dani</th><td>${formatCurrency(cleanProceeds)}</td></tr>
+        </tbody>
+      </table>
+      <div class="help-text">${escapeHTML(taxNote)}</div>
+    </section>
+
+    <section class="report-card">
+      <h3>3. Identifikované daňové a právní body</h3>
+      <ul>${risks.map(item => `<li>${escapeHTML(item)}</li>`).join("")}</ul>
+    </section>
+
+    <section class="report-card">
+      <h3>4. Doporučený další krok</h3>
+      <div class="success-box">Výsledek je orientační a nenahrazuje individuální daňové ani právní posouzení. CMR doporučuje ověřit nabývací titul, doklady k nákladům, způsob užívání nemovitosti a konkrétní termín prodeje.</div>
+    </section>
+  `;
+
+  $("#leadHook").classList.add("visible");
+  updatePrintMirrors();
+  return true;
 }
+
+function calculateCorporateReport(data){
+  const deductibleCosts =
+    data.purchasePrice +
+    data.renovationCosts +
+    data.sellingCosts;
+
+  const taxableProfit = Math.max(0, data.salePrice - deductibleCosts);
+  const tax = taxableProfit * 0.21;
+  const cleanProceeds = data.salePrice - data.sellingCosts - tax;
+
+  calculation = {
+    ownerType:"Právnická osoba",
+    taxableProfit,
+    tax,
+    cleanProceeds,
+    status:"ZDANITELNÉ V REŽIMU PRÁVNICKÉ OSOBY"
+  };
+
+  const risks = [
+    "U právnické osoby se na prodej nemovitosti nevztahuje časový test vlastnictví ani osvobození založené na dvouletém bydlišti.",
+    "Model nezohledňuje účetní zůstatkovou cenu, daňové odpisy, opravné položky, rezervy, odloženou daň ani další daňové úpravy.",
+    "Ověřte, zda je nemovitost vedena jako dlouhodobý majetek, zásoba nebo investiční nemovitost; účetní a daňové dopady se mohou lišit.",
+    "Před podpisem kupní smlouvy doporučujeme prověřit list vlastnictví, zástavní práva, věcná břemena, DPH režim transakce a smluvní odpovědnost za vady."
+  ];
+
+  $("#report").className = "";
+  $("#report").innerHTML = `
+    <section class="report-card">
+      <h3>1. Status zdanění – právnická osoba</h3>
+      <span class="status-badge status-taxable">ZDANITELNÉ V REŽIMU PRÁVNICKÉ OSOBY</span>
+      <div>Nemovitost je podle zadaných údajů vlastněna právnickou osobou. Časový test, dvouleté bydliště ani osvobození při použití peněz na vlastní bytovou potřebu se zde neuplatní. Orientační model používá standardní sazbu daně z příjmů právnických osob 21 %.</div>
+    </section>
+
+    <section class="report-card">
+      <h3>2. Kalkulace čistého výnosu</h3>
+      <table class="info-table">
+        <tbody>
+          <tr><th>Hrubá předpokládaná prodejní cena</th><td>${formatCurrency(data.salePrice)}</td></tr>
+          <tr><th>Vložená pořizovací / účetní hodnota pro model</th><td>${formatCurrency(data.purchasePrice)}</td></tr>
+          <tr><th>Vložené rekonstrukce a zhodnocení pro model</th><td>${formatCurrency(data.renovationCosts)}</td></tr>
+          <tr><th>Náklady na prodej, právní servis a provizi</th><td>${formatCurrency(data.sellingCosts)}</td></tr>
+          <tr><th>Orientační základ pro výpočet daně</th><td>${formatCurrency(taxableProfit)}</td></tr>
+          <tr><th>Orientační daň z příjmů právnických osob – 21 %</th><td>${formatCurrency(tax)}</td></tr>
+          <tr class="important"><th>Orientační čistý výnos po nákladech a dani</th><td>${formatCurrency(cleanProceeds)}</td></tr>
+        </tbody>
+      </table>
+      <div class="help-text">Výpočet je zjednodušený. Skutečný daňový základ právnické osoby se stanoví podle účetních a daňových podkladů společnosti.</div>
+    </section>
+
+    <section class="report-card">
+      <h3>3. Identifikované daňové a právní body</h3>
+      <ul>${risks.map(item => `<li>${escapeHTML(item)}</li>`).join("")}</ul>
+    </section>
+
+    <section class="report-card">
+      <h3>4. Doporučený další krok</h3>
+      <div class="success-box">Pro právnickou osobu doporučujeme před rozhodnutím o prodeji sladit postup s účetní, daňovým poradcem a právníkem, zejména s ohledem na účetní hodnotu majetku, odpisy a režim DPH.</div>
+    </section>
+  `;
+
+  $("#leadHook").classList.add("visible");
+  updatePrintMirrors();
+  return true;
+}
+
+/* ─────────────────────────────────────────
+   PRINT MIRRORS
+───────────────────────────────────────── */
+function createPrintMirrors(){
+  $$("input.field, textarea.field, select.field").forEach(field => {
+    if(field.nextElementSibling?.classList.contains("print-mirror")) return;
+
+    const mirror = document.createElement("div");
+    mirror.className = "print-mirror";
+    field.insertAdjacentElement("afterend", mirror);
+  });
+}
+
+function updatePrintMirrors(){
+  $$("input.field, textarea.field, select.field").forEach(field => {
+    const mirror = field.nextElementSibling;
+    if(!mirror?.classList.contains("print-mirror")) return;
+
+    let value = field.value || "";
+
+    if(field.type === "date") value = formatDate(value);
+    if(field.tagName === "SELECT") value = field.options[field.selectedIndex]?.text || "";
+    if(field.classList.contains("money-input") && value !== "") value = formatCurrency(Number(value));
+
+    mirror.textContent = value;
+    mirror.classList.toggle("empty", !value);
+  });
+}
+
+/* ─────────────────────────────────────────
+   KONCEPT / EXPORT / IMPORT
+───────────────────────────────────────── */
+function serialize(){
+  const data = {
+    _version:STORAGE_VERSION,
+    _savedAt:new Date().toISOString(),
+    _finalized:isFinalized,
+    fields:{},
+    radios:{},
+    checkboxes:{}
+  };
+
+  $$("input:not([type=radio]):not([type=checkbox]):not([type=file]), textarea, select").forEach(element => {
+    data.fields[element.name] = element.value;
+  });
+
+  $$("input[type=radio]").forEach(element => {
+    if(element.checked) data.radios[element.name] = element.value;
+  });
+
+  $$("input[type=checkbox]").forEach(element => {
+    data.checkboxes[element.name] = element.checked;
+  });
+
+  return data;
+}
+
+function unlockFormFields(){
+  $$("input,textarea,select").forEach(element => {
+    if(element.type !== "file") element.disabled = false;
+  });
+  updateLeadSubmitState();
+}
+
+function lockFormFields(){
+  $$("input,textarea,select").forEach(element => {
+    if(element.type !== "file") element.disabled = true;
+  });
+}
+
+function deserialize(data){
+  if(!data || typeof data !== "object" || !data._version || !data.fields){
+    throw new Error("Soubor nemá platný formát CMR kalkulačky.");
+  }
+
+  isDeserializing = true;
+  unlockFormFields();
+
+  Object.entries(data.fields).forEach(([name, value]) => {
+    const element = $(`[name="${CSS.escape(name)}"]`);
+    if(element) element.value = value;
+  });
+
+  $$("input[type=radio]").forEach(element => {
+    element.checked = data.radios?.[element.name] === element.value;
+  });
+
+  $$("input[type=checkbox]").forEach(element => {
+    element.checked = Boolean(data.checkboxes?.[element.name]);
+  });
+
+  isFinalized = Boolean(data._finalized);
+  document.body.classList.toggle("finalized", isFinalized);
+
+  updateOwnerSections();
+  updateDecedentDateVisibility();
+  initializeAutoGrow();
+  updatePrintMirrors();
+
+  if(isFinalized) lockFormFields();
+
+  calculateReport();
+  updateLeadSubmitState();
+  isDeserializing = false;
+}
+
+function saveDraft(silent = false){
+  if(!storageAvailable){
+    if(!silent) showToast("Lokální úložiště není dostupné.", "error");
+    return false;
+  }
+
+  try{
+    const data = serialize();
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    setStatus("saved", `Uloženo: ${formatDateTime(data._savedAt)}`);
+    if(!silent) showToast("Koncept uložen.");
+    return true;
+  }catch(error){
+    if(!silent) showToast("Koncept se nepodařilo uložit.", "error");
+    return false;
+  }
+}
+
+function loadDraft(){
+  if(!storageAvailable){
+    showToast("Lokální úložiště není dostupné.", "error");
+    return;
+  }
+
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw){
+      showToast("Nebyl nalezen žádný uložený koncept.", "info");
+      return;
+    }
+
+    deserialize(JSON.parse(raw));
+    setStatus("saved", "Koncept načten.");
+    showToast("Koncept načten.");
+  }catch(error){
+    showToast("Koncept nelze načíst: neplatná data.", "error");
+  }
+}
+
+function exportToFile(){
+  try{
+    const fileName = `CMR_danova_kalkulacka_${new Date().toISOString().slice(0,10)}.cmr.json`;
+    const blob = new Blob([JSON.stringify(serialize(), null, 2)], {type:"application/json"});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = fileName;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 500);
+    showToast(`Export vytvořen: ${fileName}`);
+  }catch(error){
+    showToast("Export se nepodařilo vytvořit.", "error");
+  }
+}
+
+function importFromFile(event){
+  const file = event.target.files?.[0];
+  if(!file) return;
+
+  const reader = new FileReader();
+
+  reader.onload = loadEvent => {
+    try{
+      deserialize(JSON.parse(loadEvent.target.result));
+      setStatus("saved", "Importováno.");
+      showToast("Import proběhl úspěšně.");
+    }catch(error){
+      showToast(error.message || "Importovaný soubor není platný.", "error");
+    }
+  };
+
+  reader.readAsText(file);
+  event.target.value = "";
+}
+
+function discardDraft(){
+  if(!confirm("Zahodit uložený koncept?")) return;
+  if(storageAvailable) localStorage.removeItem(STORAGE_KEY);
+  window.location.reload();
+}
+
+function markDirty(){
+  if(isDeserializing || isFinalized) return;
+
+  setStatus("unsaved", "Neuložené změny");
+  updatePrintMirrors();
+
+  if(storageAvailable){
+    clearTimeout(autoSaveTimer);
+    autoSaveTimer = setTimeout(() => {
+      setStatus("saving", "Ukládám…");
+      setTimeout(() => saveDraft(true), 100);
+    }, 1600);
+  }
+}
+
+/* ─────────────────────────────────────────
+   FINALIZACE / RESET
+───────────────────────────────────────── */
+function validateForFinalization(){
+  const errors = [];
+  const ownerType = getRadioValue("ownerType");
+
+  if(!ownerType) errors.push("Není vybrán typ vlastníka.");
+  if(!$("#propertyType").value) errors.push("Chybí typ nemovitosti.");
+  if(!$("#region").value) errors.push("Chybí lokalita nemovitosti.");
+  if(!numberValue("#salePrice")) errors.push("Chybí předpokládaná prodejní cena.");
+  if(!numberValue("#purchasePrice")) errors.push("Chybí nabývací / pořizovací cena.");
+
+  if(ownerType === "fo"){
+    if(!$("#acquisitionDate").value) errors.push("Chybí datum nabytí.");
+    if(!getRadioValue("acquisitionMethod")) errors.push("Není vybrán způsob nabytí.");
+    if(!getRadioValue("livedTwoYears")) errors.push("Není vyplněna informace o bydlišti.");
+  }
+
+  return errors;
+}
+
+function finalize(){
+  const errors = validateForFinalization();
+  const warning = $("#validationWarning");
+  const list = $("#validationList");
+
+  if(errors.length){
+    list.innerHTML = errors.map(error => `<li>${escapeHTML(error)}</li>`).join("");
+    warning.classList.add("visible");
+    warning.scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+
+  if(!confirm("Finalizace uzamkne formulář pro úpravy. Chcete pokračovat?")) return;
+
+  warning.classList.remove("visible");
+  isFinalized = true;
+  document.body.classList.add("finalized");
+  lockFormFields();
+  saveDraft(true);
+  setStatus("saved", "Finalizováno");
+  showToast("Formulář byl finalizován.");
+}
+
+function unlock(){
+  if(!confirm("Odemknout formulář pro další úpravy?")) return;
+
+  isFinalized = false;
+  document.body.classList.remove("finalized");
+  unlockFormFields();
+  setStatus("unsaved", "Odemčeno");
+  showToast("Formulář je odemčen.", "info");
+}
+
+function resetForm(){
+  if(!confirm("Opravdu chcete vymazat všechna data formuláře? Tuto akci nelze vrátit zpět.")) return;
+
+  isFinalized = false;
+  calculation = null;
+
+  document.body.classList.remove("finalized");
+  unlockFormFields();
+  $("#cmrForm").reset();
+
+  $("#foEntityInfo").hidden = true;
+  $("#poEntityInfo").hidden = true;
+  $("#foAcquisitionSection").hidden = true;
+  $("#foResidenceSection").hidden = true;
+  $("#foTaxSettings").hidden = true;
+  $("#poTaxSettings").hidden = true;
+  $("#decedentDateRow").hidden = true;
+  $("#costWarningFO").hidden = false;
+  $("#costWarningPO").hidden = true;
+  $("#leadHook").classList.remove("visible");
+
+  $("#leadSuccess").classList.remove("visible");
+  $("#leadError").classList.remove("visible");
+  renderEmptyReport("Nejprve vyberte typ vlastníka, vyplňte údaje a zvolte „Přepočítat report“.");
+
+  if(storageAvailable){
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(PENDING_LEAD_KEY);
+  }
+
+  resetTurnstile();
+  updateLeadSubmitState();
+  initializeAutoGrow();
+  updatePrintMirrors();
+
+  setStatus("", "Nový formulář");
+  showToast("Formulář byl vymazán.", "info");
+}
+
+/* ─────────────────────────────────────────
+   TURNSTILE A ODESLÁNÍ LEADU
+───────────────────────────────────────── */
+function initializeTurnstile(){
+  const message = $("#turnstileMessage");
+
+  if(TURNSTILE_SITE_KEY.startsWith("DOPLNTE_")){
+    message.textContent = "Před publikováním doplňte veřejný Cloudflare Turnstile Site Key.";
+    return;
+  }
+
+  const render = () => {
+    if(!window.turnstile || turnstileWidgetId !== null) return;
+
+    turnstileWidgetId = window.turnstile.render("#turnstileWidget", {
+      sitekey:TURNSTILE_SITE_KEY,
+      theme:"light",
+      language:"cs",
+      callback:(token) => {
+        turnstileToken = token;
+        message.textContent = "Bezpečnostní ověření proběhlo.";
+        updateLeadSubmitState();
+      },
+      "expired-callback":() => {
+        turnstileToken = "";
+        message.textContent = "Bezpečnostní ověření vypršelo. Proveďte jej prosím znovu.";
+        updateLeadSubmitState();
+      },
+      "error-callback":() => {
+        turnstileToken = "";
+        message.textContent = "Bezpečnostní ověření se nepodařilo načíst. Obnovte stránku nebo to zkuste později.";
+        updateLeadSubmitState();
+      }
+    });
+
+    message.textContent = "Pro pokračování dokončete bezpečnostní ověření.";
+  };
+
+  if(window.turnstile) render();
+  else window.addEventListener("load", render, {once:true});
+}
+
+function resetTurnstile(){
+  turnstileToken = "";
+
+  if(window.turnstile && turnstileWidgetId !== null){
+    window.turnstile.reset(turnstileWidgetId);
+    $("#turnstileMessage").textContent = "Pro pokračování dokončete bezpečnostní ověření.";
+  }
+}
+
+function updateLeadSubmitState(){
+  const button = $("#leadSubmitBtn");
+  const consent = $("#contactConsent").checked;
+  const configured = !TURNSTILE_SITE_KEY.startsWith("DOPLNTE_") &&
+                     !LEAD_API_URL.includes("DOPLNTE-");
+
+  button.disabled = isFinalized || !consent || !turnstileToken || !configured;
+}
+
+function getLeadPayload(){
+  if(!calculation) throw new Error("Nejprve vytvořte orientační výpočet.");
+
+  return {
+    submittedAt:new Date().toISOString(),
+
+    ownerType:calculation.ownerType,
+    propertyType:$("#propertyType").value,
+    region:$("#region").value,
+    disposition:$("#disposition").value.trim(),
+    area:$("#area").value,
+
+    salePrice:numberValue("#salePrice"),
+    purchasePrice:numberValue("#purchasePrice"),
+    renovationCosts:numberValue("#renovationCosts"),
+    sellingCosts:numberValue("#sellingCosts"),
+
+    cleanProceeds:Math.round(calculation.cleanProceeds),
+    estimatedTax:Math.round(calculation.tax),
+
+    clientName:$("#clientName").value.trim(),
+    clientPhone:$("#clientPhone").value.trim(),
+    clientEmail:$("#clientEmail").value.trim(),
+    contactConsent:$("#contactConsent").checked,
+
+    calculationStatus:calculation.status,
+    turnstileToken
+  };
+}
+
+function validateLead(payload){
+  const errors = [];
+
+  if(!calculation) errors.push("Nejprve vytvořte orientační výpočet.");
+  if(!payload.clientName) errors.push("Vyplňte jméno a příjmení.");
+  if(!payload.clientPhone) errors.push("Vyplňte telefon.");
+  if(!payload.clientEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.clientEmail)){
+    errors.push("Vyplňte platný e-mail.");
+  }
+
+  if(!payload.contactConsent){
+    errors.push("Pro odeslání je nutný souhlas s kontaktováním.");
+  }
+
+  if(!payload.turnstileToken){
+    errors.push("Dokončete bezpečnostní ověření.");
+  }
+
+  return errors;
+}
+
+function setLeadMessage(type, text){
+  const success = $("#leadSuccess");
+  const error = $("#leadError");
+
+  success.classList.remove("visible");
+  error.classList.remove("visible");
+
+  if(type === "success"){
+    success.textContent = text;
+    success.classList.add("visible");
+  }
+
+  if(type === "error"){
+    error.textContent = text;
+    error.classList.add("visible");
+  }
+}
+
+function savePendingLead(payload){
+  if(!storageAvailable) return;
+
+  try{
+    const copy = {...payload};
+    delete copy.turnstileToken;
+    localStorage.setItem(PENDING_LEAD_KEY, JSON.stringify({
+      savedAt:new Date().toISOString(),
+      payload:copy
+    }));
+  }catch(error){
+    console.warn("Nelze uložit neodeslaný lead.", error);
+  }
+}
+
+function clearPendingLead(){
+  if(storageAvailable) localStorage.removeItem(PENDING_LEAD_KEY);
+}
+
+async function submitLead(){
+  let payload;
+
+  try{
+    payload = getLeadPayload();
+  }catch(error){
+    setLeadMessage("error", error.message);
+    return;
+  }
+
+  const errors = validateLead(payload);
+
+  if(errors.length){
+    setLeadMessage("error", errors.join(" "));
+    return;
+  }
+
+  if(LEAD_API_URL.includes("DOPLNTE-")){
+    setLeadMessage("error", "Formulář zatím není propojen s odesílacím serverem. Doplňte URL Cloudflare Workeru.");
+    return;
+  }
+
+  const button = $("#leadSubmitBtn");
+  button.disabled = true;
+  button.classList.add("is-sending");
+  button.textContent = "Odesílám…";
+  setLeadMessage("", "");
+
+  try{
+    const response = await fetch(LEAD_API_URL, {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(payload)
+    });
+
+    const result = await response.json().catch(() => ({}));
+
+    if(!response.ok || !result.ok){
+      throw new Error(result.message || "Odeslání se nepodařilo dokončit.");
+    }
+
+    clearPendingLead();
+
+    const name = payload.clientName;
+    setLeadMessage("success", `Děkujeme, ${name}. Konzultant ČMR se vám ozve do 24 hodin.`);
+    console.log(`Lead odeslán do Google Sheets: ${name} ${payload.submittedAt}`);
+
+    $("#leadSubmitBtn").textContent = "Odesláno";
+    $("#leadSubmitBtn").disabled = true;
+  }catch(error){
+    savePendingLead(payload);
+    setLeadMessage(
+      "error",
+      "Odeslání se nepodařilo dokončit. Vaše údaje byly dočasně uloženy v tomto prohlížeči; po kontrole připojení můžete odeslání zkusit znovu."
+    );
+
+    console.error("Chyba při odesílání leadu:", error);
+    resetTurnstile();
+    $("#leadSubmitBtn").textContent = "Zkusit odeslat znovu";
+    updateLeadSubmitState();
+  }finally{
+    button.classList.remove("is-sending");
+  }
+}
+
+function restorePendingLead(){
+  if(!storageAvailable) return;
+
+  try{
+    const raw = localStorage.getItem(PENDING_LEAD_KEY);
+    if(!raw) return;
+
+    const saved = JSON.parse(raw);
+    const payload = saved.payload;
+
+    if(payload.clientName) $("#clientName").value = payload.clientName;
+    if(payload.clientPhone) $("#clientPhone").value = payload.clientPhone;
+    if(payload.clientEmail) $("#clientEmail").value = payload.clientEmail;
+    if(payload.contactConsent) $("#contactConsent").checked = true;
+
+    setLeadMessage(
+      "error",
+      "Byla nalezena dříve neodeslaná poptávka. Dokončete bezpečnostní ověření a odešlete ji znovu."
+    );
+  }catch(error){
+    console.warn("Neplatný koncept neodeslaného leadu.", error);
+  }
+}
+
+/* ─────────────────────────────────────────
+   INICIALIZACE
+───────────────────────────────────────── */
+function initEvents(){
+  $$("input,textarea,select").forEach(element => {
+    if(element.type === "file") return;
+
+    element.addEventListener("input", () => {
+      if(element.matches("textarea.field")) autoGrow(element);
+      markDirty();
+    });
+
+    element.addEventListener("change", () => {
+      if(element.name === "ownerType") updateOwnerSections();
+      if(element.name === "acquisitionMethod") updateDecedentDateVisibility();
+      if(element.id === "contactConsent") updateLeadSubmitState();
+      markDirty();
+    });
+  });
+
+  $("#calculateBtn").addEventListener("click", () => {
+    if(calculateReport()) markDirty();
+  });
+
+  if($("#saveBtn")) $("#saveBtn").addEventListener("click", () => saveDraft());
+  if($("#loadBtn")) $("#loadBtn").addEventListener("click", loadDraft);
+  if($("#exportBtn")) $("#exportBtn").addEventListener("click", exportToFile);
+  if($("#importBtn") && $("#fileImport")) $("#importBtn").addEventListener("click", () => $("#fileImport").click());
+  if($("#fileImport")) $("#fileImport").addEventListener("change", importFromFile);
+  if($("#restoreDraftBannerBtn")) $("#restoreDraftBannerBtn").addEventListener("click", () => { loadDraft(); $("#draftLoadedBanner").classList.remove("visible"); });
+  if($("#discardDraftBtn")) $("#discardDraftBtn").addEventListener("click", discardDraft);
+  if($("#finalizeBtn")) $("#finalizeBtn").addEventListener("click", finalize);
+  if($("#unlockBtn")) $("#unlockBtn").addEventListener("click", unlock);
+  $("#resetBtn").addEventListener("click", resetForm);
+  $("#leadSubmitBtn").addEventListener("click", submitLead);
+
+  $("#printBtn").addEventListener("click", () => {
+    updatePrintMirrors();
+    window.print();
+  });
+
+  window.addEventListener("beforeprint", updatePrintMirrors);
+
+  window.addEventListener("beforeunload", event => {
+    if($("#statusDot") && $("#statusDot").classList.contains("unsaved")){
+      event.preventDefault();
+      event.returnValue = "Máte neuložené změny.";
+    }
+  });
+}
+
+function init(){
+  storageAvailable = testStorage();
+
+  if(!storageAvailable){
+    $("#storageWarning").classList.add("visible");
+  }
+
+  initializeAutoGrow();
+  createPrintMirrors();
+  updatePrintMirrors();
+  initEvents();
+  initializeTurnstile();
+  restorePendingLead();
+  updateLeadSubmitState();
+
+  if(storageAvailable){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+
+      if(raw){
+        const saved = JSON.parse(raw);
+        $("#bannerText").textContent =
+          `📋 Nalezen uložený koncept z ${formatDateTime(saved._savedAt)}.`;
+        $("#draftLoadedBanner").classList.add("visible");
+      }
+    }catch(error){
+      console.warn("Nelze načíst informaci o konceptu.", error);
+    }
+  }
+}
+
+document.addEventListener("DOMContentLoaded", init);
 </script>
 </body>
 </html>
