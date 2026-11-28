@@ -678,6 +678,126 @@ select.field{cursor:pointer}
   font-size:12px;
 }
 
+
+/* ─────────────────────────────────────────
+   VYSKAKOVACÍ BUBLINA PRO CHYBĚJÍCÍ SOUHLAS
+───────────────────────────────────────── */
+.consent-row{
+  position:relative;
+  border-radius:3px;
+  transition:background .25s ease,box-shadow .25s ease;
+}
+
+.consent-row.consent-highlight{
+  padding:10px;
+  background:rgba(255,248,225,.2);
+  box-shadow:0 0 0 2px #FFC107;
+}
+
+.lead-submit-wrap{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+}
+
+.consent-bubble{
+  position:absolute;
+  right:0;
+  bottom:calc(100% + 12px);
+  z-index:1500;
+  width:min(340px,86vw);
+  padding:12px 14px;
+  border:2px solid #D31145;
+  border-radius:4px;
+  color:#1A1A1A;
+  background:#FFF8E1;
+  box-shadow:0 10px 26px rgba(0,0,0,.32);
+  font-family:"Roboto",Arial,sans-serif;
+  font-size:13.5px;
+  line-height:1.4;
+  text-align:left;
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(8px);
+  transition:opacity .22s ease,transform .22s ease,visibility .22s ease;
+  pointer-events:none;
+}
+
+.consent-bubble.visible{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+  pointer-events:auto;
+}
+
+.consent-bubble::after{
+  content:"";
+  position:absolute;
+  right:28px;
+  top:100%;
+  border-width:9px 9px 0;
+  border-style:solid;
+  border-color:#D31145 transparent transparent;
+}
+
+.consent-bubble::before{
+  content:"";
+  position:absolute;
+  right:30px;
+  top:100%;
+  z-index:1;
+  border-width:7px 7px 0;
+  border-style:solid;
+  border-color:#FFF8E1 transparent transparent;
+}
+
+.consent-bubble-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:4px;
+  color:#D31145;
+  font-family:"Montserrat",sans-serif;
+  font-size:13.5px;
+  font-weight:700;
+}
+
+.consent-bubble-close{
+  padding:0 4px;
+  border:0;
+  background:transparent;
+  color:#4A4A4A;
+  cursor:pointer;
+  font-size:16px;
+  line-height:1;
+}
+
+.consent-bubble-close:hover{
+  color:#D31145;
+}
+
+.btn-lead-submit.is-blocked{
+  border-color:#f3b6c6;
+  color:#fff;
+  background:rgba(255,255,255,.22);
+  cursor:pointer;
+}
+
+.btn-lead-submit.is-blocked:hover{
+  background:rgba(255,255,255,.32);
+}
+
+@keyframes shake-bubble{
+  0%,100%{transform:translateX(0)}
+  20%,60%{transform:translateX(-5px)}
+  40%,80%{transform:translateX(5px)}
+}
+
+.consent-bubble.shake{
+  animation:shake-bubble .35s ease;
+}
+
 .lead-actions{
   display:flex;
   align-items:center;
@@ -783,6 +903,8 @@ body.finalized .btn-lead-submit{
     flex-direction:column;
   }
 
+  .lead-submit-wrap{width:100%}
+  .consent-bubble{right:0;left:0;width:100%}
   .btn-lead-submit{width:100%}
 }
 
@@ -798,7 +920,8 @@ body.finalized .btn-lead-submit{
   .turnstile-wrap,
   .lead-success,
   .lead-error,
-  .consent-row{
+  .consent-row,
+  .consent-bubble{
     display:none!important;
   }
 
@@ -1266,9 +1389,18 @@ Do 24 hodin vám zavolá konzultant, potvrdí přesnost propočtu a připraví k
         </div>
 
         <div class="lead-actions">
-          <button type="button" class="btn-lead-submit" id="leadSubmitBtn" disabled>
-            Odeslat výpočet ke konzultaci
-          </button>
+          <div class="lead-submit-wrap" id="leadSubmitWrap">
+            <div class="consent-bubble" id="consentBubble" role="alert" aria-live="assertive">
+              <div class="consent-bubble-header">
+                <span>⚠️ Chybí souhlas s kontaktováním</span>
+                <button type="button" class="consent-bubble-close" id="consentBubbleClose" aria-label="Zavřít upozornění">✕</button>
+              </div>
+              <div id="consentBubbleText">Pro odeslání poptávky zaškrtněte prosím výše políčko <strong>„Souhlasím, že mě může kontaktovat konzultant Českomoravské realitní, a.s…“</strong></div>
+            </div>
+            <button type="button" class="btn-lead-submit is-blocked" id="leadSubmitBtn">
+              Odeslat výpočet ke konzultaci
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -2047,13 +2179,58 @@ function resetTurnstile(){
   }
 }
 
+let consentBubbleTimer = null;
+
+function showConsentBubble(customMessage){
+  const bubble = $("#consentBubble");
+  const textEl = $("#consentBubbleText");
+  const consentRow = $(".consent-row");
+  const consentInput = $("#contactConsent");
+  if(!bubble) return;
+
+  if(customMessage && textEl){
+    textEl.innerHTML = customMessage;
+  }
+
+  bubble.classList.remove("shake");
+  void bubble.offsetWidth;
+  bubble.classList.add("visible", "shake");
+
+  if(consentRow){
+    consentRow.classList.add("consent-highlight");
+    consentRow.scrollIntoView({behavior:"smooth", block:"center"});
+  }
+  if(consentInput){
+    consentInput.focus({preventScroll:true});
+  }
+
+  clearTimeout(consentBubbleTimer);
+  consentBubbleTimer = setTimeout(() => {
+    hideConsentBubble();
+  }, 7000);
+}
+
+function hideConsentBubble(){
+  const bubble = $("#consentBubble");
+  const consentRow = $(".consent-row");
+  if(bubble) bubble.classList.remove("visible", "shake");
+  if(consentRow) consentRow.classList.remove("consent-highlight");
+}
+
 function updateLeadSubmitState(){
   const button = $("#leadSubmitBtn");
   const consent = $("#contactConsent").checked;
   const configured = !TURNSTILE_SITE_KEY.startsWith("DOPLNTE_") &&
                      !LEAD_API_URL.includes("DOPLNTE-");
 
-  button.disabled = isFinalized || !consent || !turnstileToken || !configured;
+  if(consent){
+    hideConsentBubble();
+  }
+
+  const ready = !isFinalized && consent && Boolean(turnstileToken) && configured;
+  button.disabled = isFinalized;
+  button.classList.toggle("is-blocked", !ready);
+  button.setAttribute("aria-disabled", String(!ready));
 }
 
 function getLeadPayload(){
@@ -2145,12 +2322,26 @@ function clearPendingLead(){
 }
 
 async function submitLead(){
+  const consentChecked = $("#contactConsent").checked;
+  const hasContactData =
+    $("#clientName").value.trim() !== "" ||
+    $("#clientPhone").value.trim() !== "" ||
+    $("#clientEmail").value.trim() !== "";
+
+  if(!consentChecked){
+    const msg = hasContactData
+      ? "Kontaktní údaje máte vyplněné, ale pro odeslání musíte ještě zaškrtnout políčko <strong>„Souhlasím, že mě může kontaktovat konzultant Českomoravské realitní, a.s…“</strong> výše."
+      : "Pro odeslání výpočtu ke konzultaci zaškrtněte prosím nejprve políčko <strong>„Souhlasím, že mě může kontaktovat konzultant Českomoravské realitní, a.s…“</strong> výše.";
+    showConsentBubble(msg);
+  }
+
   let payload;
 
   try{
     payload = getLeadPayload();
   }catch(error){
     setLeadMessage("error", error.message);
+    if(!consentChecked) showConsentBubble();
     return;
   }
 
@@ -2158,6 +2349,9 @@ async function submitLead(){
 
   if(errors.length){
     setLeadMessage("error", errors.join(" "));
+    if(!payload.contactConsent){
+      showConsentBubble();
+    }
     return;
   }
 
@@ -2266,6 +2460,12 @@ function initEvents(){
   if($("#discardDraftBtn")) $("#discardDraftBtn").addEventListener("click", discardDraft);
   if($("#finalizeBtn")) $("#finalizeBtn").addEventListener("click", finalize);
   if($("#unlockBtn")) $("#unlockBtn").addEventListener("click", unlock);
+  if($("#consentBubbleClose")){
+    $("#consentBubbleClose").addEventListener("click", (e) => {
+      e.stopPropagation();
+      hideConsentBubble();
+    });
+  }
   $("#resetBtn").addEventListener("click", resetForm);
   $("#leadSubmitBtn").addEventListener("click", submitLead);
 
